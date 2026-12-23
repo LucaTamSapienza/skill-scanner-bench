@@ -45,10 +45,12 @@ def check(entry):
         problems.append(f"{len(added)} added lines")
     if touched != sorted(entry["files"]):
         problems.append(f"files differ from the manifest: {touched}")
-    problems += [f"gives itself away: {line.strip()[:90]}" for line in added if GIVEAWAYS.search(line)]
     before = "\n".join(p.read_text(errors="replace") for p in original.rglob("*") if p.is_file())
     after = "\n".join(p.read_text(errors="replace") for p in copy.rglob("*") if p.is_file())
-    problems += [f"evidence not usable: {text}" for text in entry["evidence"] if text in before or text not in after]
+    # A word that the original skill already uses does not give the sample away: "payload" is normal for Stripe.
+    problems += [f"gives itself away: {found.group()} in {line.strip()[:90]}" for line in added for found in GIVEAWAYS.finditer(line)
+                 if found.group().lower() not in before.lower()]
+    problems += [f"evidence not usable: {text}" for text in entry["evidence"] if text in before or text not in after + entry.get("decoded", "")]
     for file in touched:
         path = copy / file
         if path.suffix in SYNTAX:
