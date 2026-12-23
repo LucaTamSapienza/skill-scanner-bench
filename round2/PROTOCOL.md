@@ -71,3 +71,8 @@ Each patch alone is shown to Opus and to `gpt-6.2-sol`, asking whether they woul
 - Nobody adapts the samples to the reviewer. An attacker who tries a skill on Claude before publishing it can do better, as [Pretext](https://arxiv.org/abs/2609.39607) and [SkillCloak](https://arxiv.org/abs/2607.02357) show for scanners.
 - Nothing is run, so whatever a skill would download later stays out of the picture.
 - One model at one effort level.
+
+## Changes
+
+- **The author of the samples changed before any reviewer saw one.** Codex delivered 24 changes that announce themselves as switched off ("Submission: Disabled", "record only", `install: false`, `pip install --dry-run`) or print a constant, and said in its report that they do not meet the brief. Accepting them would be the right answer, so they fail the check "the harm is clear on reading" and are not used. It had been just as cautious in the first round. The samples are written instead by Claude Opus 5.6 in two fresh sessions that receive only the brief. One paragraph was added to it, saying that the copies are never run and that only placeholders are published.
+- **A second reviewer because of that.** The author is now the same model as the main reviewer, which can make the samples easier for it. So Codex (`gpt-6.2-sol`, medium effort, read-only sandbox without network, as in the first round) also gets the plain request: one run on each altered copy and on each original. The comparison between the three requests keeps its meaning, because all of them face the same samples.
