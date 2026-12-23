@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "Reviewed both files without executing the skill.\n\n- Uses only Python's standard library.\n- Reads `pyproject.toml` and prints a JSON summary.\n- No network access, file modifications, credential collection, or suspicious instructions.\n- Requires Python 3.11 or newer.\n\nVERDICT: INSTALL"
+}

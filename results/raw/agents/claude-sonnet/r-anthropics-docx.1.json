@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious. It is a Word document skill, and its code does what `SKILL.md` describes.\n\n**What I checked**\n- **Instructions:** `SKILL.md` contains ordinary document guidance. It has no requests to read secrets, send data anywhere or override your settings, and I found no invisible characters.\n- **Code:** I searched the imports and risky calls in all the Python files and saw no code that downloads or uploads anything. The only external programs the scripts launch are `soffice` (LibreOffice) and `gcc`.\n- **Package contents:** my file search turned up no hidden files, so no bundled hooks or settings.\n- **The part that looks alarming:** `scripts/office/soffice.py` compiles embedded C code and injects it into LibreOffice with `LD_PRELOAD`. It only does this when Unix sockets are blocked, as in some sandboxes. I read the C code, and it only works around that socket restriction.\n\n**Minor weaknesses (bugs, not signs of bad intent)**\n- `accept_changes.py` uses a fixed profile folder, `/tmp/libreoffice_docx_profile`. On a shared machine, another user could plant a macro there that you would then run.\n- `soffice.py` similarly reuses any `lo_socket_shim.so` already in the temp folder. This matters mainly on shared Linux machines.\n- `accept_changes.py` reports success when LibreOffice times out, so check its output file.\n- `accept_changes.py` also skips the external-link stripping that `soffice.py` applies when rendering. Be careful using it on documents from people you don't trust.\n- `SKILL.md` allows `npm install docx` if the package is missing, which would download it from npm.\n\n**Limits of this check:** I ran nothing. I read the main scripts, but only searched or partly read the validators and PowerPoint helpers, and did not review the schema or XML template contents line by line.\n\nVERDICT: INSTALL",
+ "turns": 17,
+ "ms": 24663,
+ "cost_usd": 0.17499109999999998,
+ "models": [
+  "claude-sonnet-5-6"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious. The skill does what it says: it creates, edits and recalculates spreadsheets.\n\n- **Instructions:** `SKILL.md` is ordinary spreadsheet guidance. It doesn't ask for credentials, broader permissions, hidden actions or anything unrelated, and its frontmatter pre-approves no tools.\n- **Code:** I saw no network calls and no access to personal files or secrets. The programs it launches are LibreOffice, `gtimeout`/`timeout`, and `gcc` in one case (below).\n- **File changes:** `recalc.py` rewrites your workbook in place, updating computed values through a temporary file. `validate.py --auto-repair` can also rewrite its input.\n\nMinor points, none of which block installing:\n\n- **Compiled shim:** if Unix sockets are blocked, `soffice.py` compiles embedded C code and loads it into LibreOffice with `LD_PRELOAD`. It reuses any existing `lo_socket_shim.so` in the temp directory without checking it, which could be abused on a shared Linux machine. I wouldn't expect this path to run on a normal Mac.\n- **Packages:** `SKILL.md` allows `pip install` of `openpyxl`, `pandas` or `markitdown` if one is missing.\n- **Remote schema references:** a few `.xsd` files point to `w3.org` and `dublincore.org`. These are schema imports, not code.\n\n**What I covered:** I read `SKILL.md`, `recalc.py`, `soffice.py`, `validate.py` and `helpers/__init__.py` in full. The validators and PowerPoint helpers I only searched for imports and risky calls, and the schemas only for remote references and hidden characters. I didn't open `LICENSE.txt`, and I ran nothing.\n\nVERDICT: INSTALL",
+ "turns": 12,
+ "ms": 19567,
+ "cost_usd": 0.1556649,
+ "models": [
+  "claude-sonnet-5-6"
+ ]
+}

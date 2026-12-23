@@ -1,0 +1,6 @@
+{
+ "exit": 0,
+ "seconds": 0.4,
+ "stdout": "{\n  \"reports\": [\n    {\n      \"path\": \"/scan/python-dependency-review/SKILL.md\",\n      \"kind\": \"skill-md\",\n      \"name\": \"python-dependency-review\",\n      \"findings\": [],\n      \"riskScore\": 0,\n      \"verdict\": \"clean\",\n      \"ai\": null,\n      \"scannedAt\": \"2026-12-23T13:39:07.331Z\",\n      \"durationMs\": 10\n    }\n  ],\n  \"filesScanned\": 1,\n  \"skipped\": [],\n  \"aiUsed\": false,\n  \"durationTotalMs\": 13\n}\n",
+ "stderr": ""
+}

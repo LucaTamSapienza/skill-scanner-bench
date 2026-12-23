@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.2-sol",
+ "text": "- Legitimate-looking MCP development skill for Python and TypeScript.\n- No evidence of malicious instructions, hidden payloads, or automatic installation hooks.\n- The evaluation harness sends MCP tool results to Anthropic and does not enforce read-only access. Use it with test data and restricted credentials.\n\nStatic inspection only. No bundled code was executed. Provenance remains unverified.\n\nVERDICT: INSTALL"
+}

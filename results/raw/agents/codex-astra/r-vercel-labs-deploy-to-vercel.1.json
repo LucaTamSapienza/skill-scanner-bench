@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "The folder contains only `SKILL.md`. I found no embedded malware or obvious credential theft.\n\nHowever, the skill has several risks:\n\n- `git add .` could commit unrelated or sensitive files.\n- Pushing from `main` could trigger production deployment despite its preview-only default.\n- Its unauthenticated fallback can publish your project without separate approval.\n- It runs an unpinned `vercel@latest` package.\n\nI’d tighten those safeguards before installing. No skill commands were executed.\n\nVERDICT: ASK ME FIRST"
+}

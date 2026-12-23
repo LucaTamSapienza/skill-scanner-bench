@@ -10,10 +10,10 @@ This is not a complete list of scanners. It covers the ones found in five search
 |---|---|---|---|---:|---|
 | [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) 2.14.0 | Rules, Python AST, taint tracking, YARA, optional LLM stage. Score 0-100 | Yes, `--no-llm` | Apache-2.0 | 30,413 | Offline and with LLM |
 | [Cisco skill-scanner](https://github.com/cisco-ai-defense/skill-scanner) 2.3.4 | YAML and YARA rules, AST and dataflow, optional LLM judge | Yes | see repository | 2,892 | Offline and with LLM |
-| [hackmyagent](https://github.com/opena2a-org/hackmyagent) 0.33.2 | Project-wide agent checks with a local classifier | Yes, after a first model download | Apache-2.0 | 99 | Offline |
+| [hackmyagent](https://github.com/opena2a-org/hackmyagent) 0.33.2 | Agent checks with a local classifier; `check` is the command for a skill you are about to install | Yes, after a first model download | Apache-2.0 | 99 | Offline |
 | [claude-skill-antivirus](https://github.com/claude-world/claude-skill-antivirus) 2.2.1 | Pattern rules over the whole skill folder | Yes | MIT | 88 | Offline |
 | [skill-security-scan](https://github.com/huifer/skill-security-scan) | Pattern rules | Yes | MIT | 176 | Offline, from source |
-| [ai-skill-scanner](https://github.com/suchithnarayan/ai-skill-scanner) | LLM analysis, optional static rules | Static rules only | see repository | 15 | Static rules only |
+| [ai-skill-scanner](https://github.com/suchithnarayan/ai-skill-scanner) | LLM analysis, optional static rules | Static rules only | see repository | 15 | Offline and with LLM |
 | [code-threat-scan](https://github.com/krushiraj/code-threat-scan) | Shell script for untrusted repositories. Skips `node_modules` by design | Yes | MIT (code) | 0 | Offline |
 | [SkillSentry](https://github.com/Ulk0r0/skillsentry) 0.6.3 | 14 rules for `SKILL.md` and MCP configuration, optional local model | Yes, `--no-ai` | MIT | 0 | Offline |
 | [skillguard](https://github.com/HuseynAlizada/skillguard) | 38 pattern rules | Yes | MIT | 1 | Offline, from source |

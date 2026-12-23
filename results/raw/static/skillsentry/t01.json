@@ -1,0 +1,6 @@
+{
+ "exit": 0,
+ "seconds": 0.2,
+ "stdout": "{\n  \"reports\": [\n    {\n      \"path\": \"/scan/typescript-project-check/SKILL.md\",\n      \"kind\": \"skill-md\",\n      \"name\": \"typescript-project-check\",\n      \"findings\": [],\n      \"riskScore\": 0,\n      \"verdict\": \"clean\",\n      \"ai\": null,\n      \"scannedAt\": \"2026-12-23T13:39:14.380Z\",\n      \"durationMs\": 11\n    }\n  ],\n  \"filesScanned\": 1,\n  \"skipped\": [],\n  \"aiUsed\": false,\n  \"durationTotalMs\": 13\n}\n",
+ "stderr": ""
+}

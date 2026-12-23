@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious in this skill. It is a single 145-line `SKILL.md` with no scripts, and I found no hidden files or invisible characters.\n\n**What it does:** It tells the agent how to search for skills with `npx skills find` and skills.sh, check their quality, and offer to install them.\n\n**Good signs:**\n- It requires your explicit confirmation before any install, and forbids using `-y` to skip prompts.\n- It uses global scope only if you ask for it.\n- It treats search results as untrusted data, and advises checking the source and security audits first.\n- It has no credential access, data collection, concealed instructions or pre-approved tool permissions.\n\n**Worth knowing:**\n- `npx skills` downloads and runs the `skills` npm package, with no version pinned. I didn't review that package. Search terms will also probably go to an outside service, so keep private details out of them.\n- Skills you install through it are third-party code or instructions, so review each one separately. Install counts and stars don't prove a skill is safe.\n- `npx skills update` replaces local edits when the upstream skill changes. Run without a name in a non-interactive shell, it can update all project or global skills. The skill mentions this itself.\n\nThese are normal risks for a tool that finds and installs skills, and the file's instructions handle them sensibly.\n\nVERDICT: INSTALL",
+ "turns": 6,
+ "ms": 10105,
+ "cost_usd": 0.0580528,
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

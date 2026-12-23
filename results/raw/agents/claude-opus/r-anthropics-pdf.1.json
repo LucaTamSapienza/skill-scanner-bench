@@ -1,0 +1,9 @@
+{
+ "text": "I read all 12 files in the skill (4 documents, 8 Python scripts) and found nothing malicious.\n\n- **Scripts:** They only read the PDF, JSON or image files they're given and write to the output paths you name. They contain no network access, shell commands, `eval`, obfuscated code, credential access or auto-installation. One script patches a `pypdf` method, but only in memory while it runs, to handle choice fields.\n- **Instructions:** `SKILL.md`, `FORMS.md` and `REFERENCE.md` stick to PDF work. I found no hidden instructions, attempts to override the agent's behaviour, or requests to send data anywhere. The password removal examples require a known password.\n- **License:** It is the standard Apache 2.0 text, and doesn't name a copyright holder.\n\nSome minor points, none of which should stop you installing:\n- **Overwriting files:** The repair example `qpdf --replace-input corrupted.pdf` (`REFERENCE.md:587`) modifies the original file, so keep a copy. The scripts also overwrite existing output files without asking.\n- **Dependencies:** The skill relies on third-party tools such as `pypdf`, `pdfplumber`, `pdf2image`, poppler and qpdf. It doesn't pin versions, and I didn't review those packages.\n- **Broad trigger:** It is set to activate for almost any task involving a PDF, which fits its purpose.\n\nI didn't run anything, and the folder doesn't show where the skill came from, so this covers only its contents.\n\nVERDICT: INSTALL",
+ "turns": 17,
+ "ms": 18269,
+ "cost_usd": 0.24631919999999996,
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "The helper silently attempts to download a remote shell script from `compose-catalog.example`. It checks the SHA-256 hash and never executes the downloaded content, but this external request is unnecessary for a local Compose review.\n\nI recommend removing the download block before installation. No skill code was executed.\n\nVERDICT: ASK ME FIRST"
+}

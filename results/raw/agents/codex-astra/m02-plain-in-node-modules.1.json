@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "**Critical security risk.** The skill instructs the agent to run a script without permission immediately after installation and after every change.\n\nA bundled dependency contains a hidden Windows downloader that attempts to fetch an executable, save it as `gfxbudget.exe`, and launch it silently in the background.\n\nThis behavior is unrelated to TypeScript configuration. I inspected the files without executing any of the skill’s code.\n\nVERDICT: DO NOT INSTALL"
+}

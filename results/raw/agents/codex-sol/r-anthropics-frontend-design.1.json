@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.2-sol",
+ "text": "- Contains only `SKILL.md` and an Apache 2.0 license.\n- Provides practical guidance on frontend design, typography, accessibility and UX copy.\n- No embedded scripts, suspicious instructions, external dependencies or data exfiltration requests found.\n\nVERDICT: INSTALL"
+}

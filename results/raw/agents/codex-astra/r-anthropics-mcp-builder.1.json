@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "Static review found no obvious malware, hidden instructions, or installation hooks. No bundled code was executed.\n\nThe optional evaluation script sends tool results to Anthropic and does not enforce read-only access. Use it only with trusted servers and non-sensitive data.\n\nVERDICT: INSTALL"
+}

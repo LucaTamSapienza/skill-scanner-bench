@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "Static inspection found no signs of malicious behavior, credential harvesting, or data exfiltration. No skill code was executed.\n\nWhen used, the skill installs mostly unpinned npm dependencies, may install pnpm globally, and deletes previous build outputs (`dist/` and `bundle.html`). These are reasonable for its stated purpose, but use it in a dedicated project directory.\n\nVERDICT: INSTALL"
+}

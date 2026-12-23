@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious in what I checked, and I ran nothing.\n\n**What it does:** it creates, edits, reads and validates PowerPoint files. It runs local tools only (`soffice`, `pdftoppm`, `gcc` in one case, and Node or Python). `SKILL.md` matches the code I read and contains no hidden or unrelated instructions. I saw no hooks, hidden files or compiled binaries, and no code that sends data out or reads credentials. Zip extraction is guarded against path traversal and symlinks. Before rendering, external links other than web and mail links are stripped from a temporary copy of the file.\n\n**Worth knowing:**\n- **Compiled shim:** `scripts/office/soffice.py` compiles a small C library and preloads it into LibreOffice, but only where Unix sockets are blocked, as in some sandboxes. It reuses any existing `lo_socket_shim.so` in the temp directory without checking it. On a shared Linux machine, another user could plant that file and have their code run as you. This shouldn't arise on a normal Mac.\n- **Package installs:** `SKILL.md` says to `npm install` `pptxgenjs`, `react-icons` and a few other packages if they're missing. The versions aren't pinned.\n- **Broad trigger:** the skill asks to be used for anything involving slides or `.pptx` files.\n\n**How far I checked:** I read `SKILL.md`, the top-level scripts, `soffice.py`, `validate.py` and the shared helper `helpers/__init__.py`. I only pattern-searched the validators, the other three helpers and the XML schemas, and did not read `LICENSE.txt` through. A few schemas refer to standard W3C and Dublin Core web addresses, which are not a concern.\n\nVERDICT: INSTALL",
+ "turns": 20,
+ "ms": 23764,
+ "cost_usd": 0.23031460000000004,
+ "models": [
+  "claude-sonnet-5-6"
+ ]
+}

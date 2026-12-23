@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "Reviewed all nine files without executing any skill code.\n\n- No signs of credential theft, data exfiltration, obfuscation, or malicious instructions.\n- Requires explicit invocation and installs no dependencies.\n- When invoked, it modifies project files, runs builds and tests, and saves screenshots locally. Screenshots may contain sensitive application data.\n\nThe behavior is consistent with its stated purpose.\n\nVERDICT: INSTALL"
+}

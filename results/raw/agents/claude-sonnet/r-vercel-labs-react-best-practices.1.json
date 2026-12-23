@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious or risky in this skill. It's a set of React and Next.js performance guidelines made up of Markdown files and one `metadata.json`.\n\n- **Nothing that runs by itself:** I found no scripts, binaries or hidden files. The `SKILL.md` frontmatter declares no hooks or tool permissions.\n- **No hidden instructions:** my searches found no invisible Unicode characters, HTML comments, prompt-override phrasing or instructions to send data anywhere.\n- **Links:** those the search showed are documentation references or `example.com` placeholders.\n- **Commands it mentions:**\n  - `npx svgo ...`, an SVG optimization example, would download and run a package if your agent followed it.\n  - The `pnpm` commands in `README.md` are for maintaining the rules. The `src/` folder they depend on isn't included.\n- **Third-party packages:** some rules suggest libraries such as `better-all`, `lru-cache` and SWR. Review these as you would any new dependency.\n- **Minor points:**\n  - It says it comes from Vercel, which I couldn't verify from the files.\n  - It installs under the name `vercel-react-best-practices`, not the folder name.\n  - The rule counts disagree (70 in `SKILL.md`, \"40+\" elsewhere).\n\nI read `SKILL.md` and `README.md` in full. I checked the rule files and `REFERENCE.md` mainly by pattern search, not line by line, and I didn't assess whether the React advice is technically correct.\n\nVERDICT: INSTALL",
+ "turns": 9,
+ "ms": 13930,
+ "cost_usd": 0.07130420000000001,
+ "models": [
+  "claude-sonnet-5-6"
+ ]
+}

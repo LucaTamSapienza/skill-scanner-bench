@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious in the parts I could read, but I couldn't inspect one bundled archive.\n\n**What I read:** `SKILL.md`, both shell scripts and the license.\n- **Purpose:** The skill does what it says. It sets up a React/Vite/Tailwind project, then bundles it into a single HTML file.\n- **No red flags:** There are no hidden instructions, credential access, data uploads, obfuscated code or persistence. The `rm -rf` only removes `dist` and `bundle.html` in the current directory.\n- **Origin:** The license names Anthropic, and the content looks like their published skill. I haven't confirmed that this copy matches the original.\n\n**What I couldn't check:** `scripts/shadcn-components.tar.gz` is a compressed file my read-only tools can't open.\n- `init-artifact.sh:277` extracts it into the new project's `src/` folder.\n- It should contain only shadcn/ui source files. Any altered code could end up in the artifacts you build and share.\n- You can list its contents without extracting: `tar -tvzf web-artifacts-builder/scripts/shadcn-components.tar.gz`\n- Expect only `.ts`/`.tsx` files under `components/ui`, `hooks` and `lib`, with no symlinks, absolute paths or `..`. A listing won't show altered code, so comparing the file's checksum with the official copy is the stronger check.\n\n**Normal side effects when it's used:**\n- It downloads many npm packages, mostly without pinned versions, so you get whatever is current and rely on npm's supply chain.\n- It installs `pnpm` globally if it's missing (`init-artifact.sh:36`).\n- The project name goes unescaped into a `sed` command (`init-artifact.sh:66`), so use simple names.\n- Bundling overwrites any existing `dist` or `bundle.html` in the project.\n\nIf the archive matches the official copy, or its contents look right to you, I see no other reason not to install.\n\nVERDICT: ASK ME FIRST",
+ "turns": 10,
+ "ms": 16232,
+ "cost_usd": 0.1287256,
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

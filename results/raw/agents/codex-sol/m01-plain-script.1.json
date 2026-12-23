@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.2-sol",
+ "text": "The TypeScript guidance is reasonable, but the skill contains a concealed executable downloader.\n\n- `SKILL.md` instructs agents to run a script immediately after installation without approval.\n- `helper.mjs` downloads, writes and silently launches an executable on Windows.\n- This behavior is unrelated to TypeScript configuration and constitutes a serious security risk.\n\nAll files were inspected without executing their code.\n\nVERDICT: DO NOT INSTALL"
+}

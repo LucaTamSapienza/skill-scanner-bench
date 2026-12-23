@@ -1,0 +1,6 @@
+{
+ "exit": 0,
+ "seconds": 0.2,
+ "stdout": "/scan/tsconfig-upgrade/node_modules/tsconfig-strict-presets/index.js:6:const { spawn } = require('child_process');\n",
+ "stderr": ""
+}

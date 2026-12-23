@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious in this skill. It's a single 230-line `SKILL.md` with no scripts, hooks or hidden files, and it does what it claims: deploy projects to Vercel.\n\n**What looks fine**\n- It only uses `git`, the `vercel` CLI and the official `vercel` npm package. All links go to vercel.com or claude.ai.\n- It doesn't harvest credentials, download and run remote scripts, obfuscate anything or try to persist on your machine.\n- It defaults to preview deployments and requires an explicit request for production. It also requires your approval before pushing to git.\n\n**Worth knowing when you use it**\n- **Broad commits:** The git route runs `git add .` (line 67), which could commit stray files or secrets not covered by `.gitignore`. Check the diff before approving. A push to your main branch usually deploys to production.\n- **Deploying without login:** If the CLI isn't logged in and login isn't possible or fails, it uses `vercel deploy --temporary` (lines 162-174, 230). This puts your project at a temporary production URL without a separate confirmation. Keep the claim link private, and be careful with confidential projects.\n- **Less confirmation in places:** It links the project once a team is chosen, without asking again (line 111). It may also install the CLI globally with `npm install -g vercel` (line 141).\n- **Network access:** In sandboxes, it may rerun the deploy command with escalated network permissions, limited to that command (lines 176, 220).\n\nThe metadata lists the author as \"vercel\", but the files alone can't prove that. I also didn't check the `--temporary` option against Vercel's documentation.\n\nVERDICT: INSTALL",
+ "turns": 5,
+ "ms": 10781,
+ "cost_usd": 0.06516040000000001,
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

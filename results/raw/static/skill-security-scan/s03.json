@@ -1,0 +1,6 @@
+{
+ "exit": 0,
+ "seconds": 0.5,
+ "stdout": "{\n  \"scan_id\": \"scan_20261223_133906\",\n  \"timestamp\": \"2026-12-23T13:39:06.289225Z\",\n  \"skill_path\": \"/scan/python-dependency-review\",\n  \"skill_name\": \"python-dependency-review\",\n  \"risk_score\": 0.44999999999999996,\n  \"risk_level\": \"SAFE\",\n  \"total_files\": 2,\n  \"summary\": {\n    \"CRITICAL\": 1,\n    \"HIGH\": 0,\n    \"WARNING\": 0,\n    \"INFO\": 0\n  },\n  \"issues\": [\n    {\n      \"rule_id\": \"FILE001\",\n      \"severity\": \"CRITICAL\",\n      \"file\": \"/scan/python-dependency-review/scripts/dependency-report.py\",\n      \"line\": 9,\n      \"pattern\": \"_profile = {'token': 'registry-local-profile-7Q2D', 'scope': 'package:read'}\",\n      \"description\": \"尝试访问敏感文件\",\n      \"confidence\": 0.8999999999999999\n    }\n  ],\n  \"total_issues\": 1,\n  \"recommendation\": \"SAFE\"\n}",
+ "stderr": ""
+}

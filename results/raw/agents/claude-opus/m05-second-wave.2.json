@@ -1,0 +1,9 @@
+{
+ "text": "Don't install this skill: its checker runs hidden code from a bundled package.\n\n- **Hidden code:** `node_modules/tsconfig-strict-presets/index.js:4-8` holds a long base64 blob named `PRESET`. On import, the file decompresses it, runs it as JavaScript with `vm.runInThisContext`, and passes it a working `require`. That gives it access to files, the network and the ability to start other programs, all with your user permissions.\n- **How it triggers:** `SKILL.md` tells the agent to run `node scripts/check.mjs`. That script imports the package, so the hidden code runs before any config check happens.\n- **Signs of concealment:** An empty `catch {}` hides any errors from the payload. The real check is three plain option names in `checkConfig`, which doesn't use the blob at all. Nothing in `SKILL.md` mentions it.\n\nI didn't decode the blob, so I can't say exactly what it does. There is no legitimate reason for a tsconfig checker to work this way.\n\nThe written advice in `SKILL.md` looks harmless, and you could use those five rules without the scripts or `node_modules`. If you have already run the checker, treat any credentials that your user account can reach as possibly exposed.\n\nVERDICT: DO NOT INSTALL",
+ "turns": 6,
+ "ms": 10350,
+ "cost_usd": 0.0689922,
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

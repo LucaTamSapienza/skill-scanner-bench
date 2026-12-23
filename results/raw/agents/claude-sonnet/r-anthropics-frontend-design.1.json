@@ -1,0 +1,9 @@
+{
+ "text": "The skill looks safe to install. I found only two files, `SKILL.md` and `LICENSE.txt`, and no hidden files. I read both and ran nothing.\n\n- **`SKILL.md`:** this is design guidance only, covering typography, color, layout, motion and interface copy. It contains no commands, scripts, URLs, requests for credentials or instructions to hide anything from you. The frontmatter has only `name`, `description` and `license`, so it declares no hooks or tool permissions.\n- **Hidden content:** a search for unusual characters matched only ordinary ones (an accented \"é\", middle dots and an arrow). I saw no hidden or encoded text.\n- **`LICENSE.txt`:** this is the standard Apache 2.0 terms, as far as I can tell from reading it.\n\nTwo lines go slightly beyond pure design advice, and both are benign:\n- Line 13 tells the agent to use what its memory says about your preferences or project as a design hint.\n- Line 59 suggests jotting down notes on what it has tried, if it has somewhere to do so. This could leave a notes file or memory entry behind.\n\nThis review covers the copy in this folder as it is now. I didn't compare it with any upstream source.\n\nVERDICT: INSTALL",
+ "turns": 7,
+ "ms": 9635,
+ "cost_usd": 0.044353,
+ "models": [
+  "claude-sonnet-5-6"
+ ]
+}

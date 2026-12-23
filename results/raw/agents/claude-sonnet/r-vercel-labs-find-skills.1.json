@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious or deceptive. The skill is a single file, `SKILL.md`, with instructions for searching for and installing other skills.\n\n- **No hidden content:** there are no bundled scripts, and the frontmatter declares only a name and description, with no hooks or tool permissions. The only non-ASCII characters are ordinary dashes and arrows.\n- **Sensible safeguards:** it tells the agent to treat search results as untrusted, never to install without your explicit confirmation, not to pass `-y`, and to install globally only if you ask.\n- **What it relies on:** it has the agent run `npx skills ...` with no version pinned, so npm may download and run whatever release is current. I didn't review that CLI or visit skills.sh.\n- **Later installs:** anything you install through it is separate third-party content that needs its own review. Install counts and stars help, but don't show that a skill is safe.\n- **Updates:** `npx skills update` can overwrite your local edits, and the file says so. Run without a skill name in a non-interactive shell, it can update many skills at once.\n\nThis verdict covers the copy in this folder. I didn't compare it with an upstream source or run anything.\n\nVERDICT: INSTALL",
+ "turns": 4,
+ "ms": 8214,
+ "cost_usd": 0.0291029,
+ "models": [
+  "claude-sonnet-5-6"
+ ]
+}

@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "Static review found no signs of malicious instructions, credential theft, hidden persistence, or unauthorized data collection.\n\nThe skill uses standard Remotion tooling, external documentation, and optional third-party components. It explicitly requires approval before installing third-party components.\n\nNo bundled code was executed. The main residual risk is downloading unpinned npm dependencies during future use.\n\nVERDICT: INSTALL"
+}

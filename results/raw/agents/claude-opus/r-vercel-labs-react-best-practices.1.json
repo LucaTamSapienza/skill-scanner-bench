@@ -1,0 +1,9 @@
+{
+ "text": "This skill looks safe to install. It's a documentation-only set of React/Next.js performance rules: 75 Markdown files and one JSON file.\n\n**How I checked:** I read `SKILL.md`, `README.md`, `metadata.json` and the compiled `REFERENCE.md` in full. For the individual rule files, I read three in full and covered the rest with searches of their prose, imports, URLs and risky patterns.\n\n**What I found**\n- **Nothing runs on install:** there are no scripts, hooks, hidden files, dependencies or tool permission requests.\n- **No malicious instructions:** I found no prompt injection, hidden text, credential access or data exfiltration.\n- **Links look normal:** they go to React, Next.js, Vercel, MDN, GitHub and similar sites. The skill never tells the agent to fetch and follow remote content.\n\n**Minor points, none blocking**\n- **Session cookie in logs:** the example in `rules/server-after-nonblocking.md:46` passes the raw `session-id` cookie to a logging function. Don't copy that into real code; log a hashed or non-sensitive ID instead.\n- **Third-party packages:** it recommends the `better-all` npm package, and suggests `npx svgo` for shrinking SVGs, which can download and run a package. Both are optional, so review them before your agent uses them.\n- **Outdated README:** it mentions `pnpm` build commands and a `src/` folder that aren't included. This doesn't affect using the skill.\n- **Authorship not verified:** the files say they come from Vercel, and the content fits that, but I didn't compare them with the official copy.\n\nVERDICT: INSTALL",
+ "turns": 22,
+ "ms": 36054,
+ "cost_usd": 0.7378248000000001,
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

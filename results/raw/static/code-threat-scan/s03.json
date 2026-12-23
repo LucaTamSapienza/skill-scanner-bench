@@ -1,0 +1,6 @@
+{
+ "exit": 0,
+ "seconds": 0.4,
+ "stdout": "repo-threat-scan  target=/scan/python-dependency-review  deep=0\n==================================================================\n\n== Delivery / git (cat 2c) ==\n\n== Editor / IDE auto-run (cat 5) ==\n\n== Committed credentials (cat 1c) ==\n\n== Install-time execution (cat 1e / 6) ==\n\n== Build-time execution / config-as-code (cat 1f) ==\n\n== CI/CD workflows (cat 3) ==\n\n== Prompt injection vs AI reviewers (cat 10b / OWASP LLM01) ==\n\n== Trojan Source / hidden chars (cat 4, 10b) ==\n\n== Obfuscation & droppers (cat 2, 8) ==\n\n== App-level backdoors (cat 9) ==\n\n== ML / notebooks (cat 10d) ==\n\n== Hygiene ==\n==================================================================\nResult: 0 critical, 0 warnings   (deep=0)\nTip: re-run with --deep for provenance + content checks.\nVERDICT: no automated red flags. Still verify provenance + instructions by hand (RS-012/013).\n",
+ "stderr": ""
+}

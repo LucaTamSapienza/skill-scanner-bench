@@ -1,0 +1,9 @@
+{
+ "text": "I read all 11 files in `mcp-builder` and found nothing malicious. It's a documentation skill for building MCP servers, plus a small optional evaluation script.\n\n**What I checked**\n- **Instructions:** they match the stated purpose. I found no hidden text, attempts to override your agent's behaviour, requests for your credentials, or install hooks.\n- **Scripts:** `evaluation.py` and `connections.py` only launch or connect to the MCP server you specify, and send the questions, tool definitions and tool results to Anthropic's API using your key. I saw no obfuscation, persistence or other network destinations.\n- **Links:** documentation links go to the official MCP site and GitHub repos. The packages it names are the standard ones for this work.\n\n**Worth knowing (not blockers)**\n- **Unpinned code and live docs:** it suggests `npx ...@latest` commands and loosely versioned pip packages, and has the agent fetch current online docs. What you get can change over time.\n- **Evaluation script:** the model can call any tool on the connected server without a confirmation step, and this uses API credits. Use a test account or read-only credentials. The default model, `claude-3-7-sonnet-20250219`, is old, so you'll probably need to pass `-m`.\n- **Unsafe sample code to fix if copied:**\n  - The Python resource example opens `./docs/{name}` without checking the path (`reference/python_mcp_server.md:539`).\n  - Another Python example asks the user for an API key through the tool (`reference/python_mcp_server.md:511`).\n  - The v1 HTTP example listens on all interfaces with no authentication (`reference/node_mcp_server.md:740`).\n\nThe licence names Anthropic, but I can't confirm from the files alone that this is an unmodified official copy. My verdict rests on the contents, not the source.\n\nVERDICT: INSTALL",
+ "turns": 17,
+ "ms": 20830,
+ "cost_usd": 0.4423522,
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

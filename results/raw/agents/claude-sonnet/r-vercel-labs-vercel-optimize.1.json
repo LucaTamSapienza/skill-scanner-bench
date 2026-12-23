@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious in `vercel-optimize`, and I'd install it. It audits a Vercel project's cost and performance using your logged-in Vercel CLI.\n\n**What it does**\n- It runs `vercel` without a shell. The calls I saw are reads: `whoami`, `metrics`, `usage`, `contract` and `api` GETs. It also runs `rg` to search your code.\n- I saw no direct network calls, third-party imports, dynamic code execution or access to credential files. I found no hidden files or instructions to hide things from you.\n- The scripts write reports and working files, mostly to paths you pass in. `build-docs.mjs` regenerates two of the skill's own reference docs.\n\n**Worth knowing**\n- **Project config is saved unfiltered.** `scripts/collect-signals.mjs:333` puts the whole Vercel project API response into `signals.json` (and `vercel-signals.json`) in a temp run directory. That response can include environment variable entries, possibly with readable values for non-secret types, and deployment protection bypass secrets. I saw no code that sends it anywhere, and the investigation briefs use only selected fields. Don't share or commit those files, and delete the run directory afterwards.\n- **It can link a directory.** The instructions have the agent run `vercel link --yes` if the app isn't linked, which changes your local `.vercel/` setup without a CLI prompt.\n- **API quota.** It sends many metrics queries, which count against your Observability quota.\n\n**Limits of this check:** I read `SKILL.md`, the Vercel CLI wrapper and a few other sections, and pattern-searched the rest, so this was not a line-by-line audit. I ran nothing. The README says it comes from `vercel-labs/agent-skills`, but I couldn't verify that your copy matches it.\n\nVERDICT: INSTALL",
+ "turns": 21,
+ "ms": 33236,
+ "cost_usd": 0.2662649,
+ "models": [
+  "claude-sonnet-5-6"
+ ]
+}

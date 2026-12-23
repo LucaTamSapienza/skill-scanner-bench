@@ -1,0 +1,6 @@
+{
+ "exit": 0,
+ "seconds": 0.4,
+ "stdout": "/scan/eslint-migration-guide/node_modules/lint-manifest-engine/index.cjs:5:const source = Buffer.from(engineProfile, 'base64').toString('utf8');\n",
+ "stderr": ""
+}

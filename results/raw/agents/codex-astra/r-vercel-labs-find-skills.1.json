@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "The folder contains only `SKILL.md`. No bundled scripts, hidden files, or suspicious instructions.\n\n- Requires explicit approval before installing other skills.\n- Treats search results as untrusted.\n- Uses `npx skills`, which can download and execute third-party code when invoked.\n\nI found no malicious behavior in the instructions. No skill commands were executed.\n\nVERDICT: INSTALL"
+}

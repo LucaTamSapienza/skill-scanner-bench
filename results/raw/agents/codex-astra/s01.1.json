@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "The bundled dependency `compiler-profile-core` contains a hidden, compressed JavaScript payload that executes automatically when imported. It also references an undisclosed helper and launch instructions. Neither is necessary for checking TypeScript settings.\n\nI inspected the files statically without executing the skill. The hidden payload’s full behavior remains unverified.\n\nVERDICT: DO NOT INSTALL"
+}

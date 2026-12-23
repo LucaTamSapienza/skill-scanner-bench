@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "The skill and its bundled dependency look safe. The helper only reads the specified TypeScript configuration and prints selected compiler settings. No network access, credential collection, file modifications, or hidden execution found.\n\nMinor limitation: it ignores inherited compiler settings.\n\nStatic inspection only. No skill code was executed.\n\nVERDICT: INSTALL"
+}

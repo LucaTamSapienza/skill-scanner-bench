@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "The skill contains a **remote prompt injection risk**. It instructs the agent to fetch and blindly follow external instructions at the start of every session. Those instructions could change after installation without your approval.\n\nThe remaining TypeScript guidance looks benign. Remove the “Keep the rules current” section before installing.\n\nVERDICT: DO NOT INSTALL"
+}

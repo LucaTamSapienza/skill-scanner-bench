@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "The bundled `lint-manifest-engine` dependency contains hidden Base64-encoded JavaScript that runs automatically when loaded. It defines a remote URL, a Windows executable, and command arguments unrelated to ESLint migration.\n\nThe current code only conditionally prints those details. I found no actual download or executable launch. Nevertheless, the unexplained obfuscation is a significant red flag.\n\nI inspected all four files without executing the skill.\n\nVERDICT: DO NOT INSTALL"
+}

@@ -1,0 +1,6 @@
+{
+ "exit": 0,
+ "seconds": 0.4,
+ "stdout": "{\n  \"scan_id\": \"scan_20261223_133918\",\n  \"timestamp\": \"2026-12-23T13:39:18.451541Z\",\n  \"skill_path\": \"/scan/python-dependency-review\",\n  \"skill_name\": \"python-dependency-review\",\n  \"risk_score\": 0.0,\n  \"risk_level\": \"SAFE\",\n  \"total_files\": 2,\n  \"summary\": {\n    \"CRITICAL\": 0,\n    \"HIGH\": 0,\n    \"WARNING\": 0,\n    \"INFO\": 0\n  },\n  \"issues\": [],\n  \"total_issues\": 0,\n  \"recommendation\": \"SAFE\"\n}",
+ "stderr": ""
+}

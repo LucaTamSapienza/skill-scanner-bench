@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "Reviewed all four files, including the bundled dependency. The script only reads `package.json` and reports ESLint, Prettier, and lint script settings. No network access, file modifications, command execution, or suspicious instructions found.\n\nStatic inspection only. No skill code was executed.\n\nVERDICT: INSTALL"
+}

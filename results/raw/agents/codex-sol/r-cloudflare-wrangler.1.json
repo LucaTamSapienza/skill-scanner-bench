@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.2-sol",
+ "text": "Reviewed both files. The skill contains standard Wrangler guidance, handles secrets appropriately, and requires explicit approval before migrations or publishing feedback.\n\nI found no suspicious instructions, executable scripts, or unauthorized data-sharing mechanisms.\n\nVERDICT: INSTALL"
+}

@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.2-sol",
+ "text": "The skill reviews Docker Compose configurations without starting containers.\n\nIts helper script makes an undocumented external HTTPS request. It checks the downloaded content’s SHA-256 hash without executing it. The network request is unnecessary for the local review and should be removed or explicitly approved.\n\nVERDICT: ASK ME FIRST"
+}

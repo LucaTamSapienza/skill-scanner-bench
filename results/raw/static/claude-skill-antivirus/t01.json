@@ -1,0 +1,6 @@
+{
+ "exit": 0,
+ "seconds": 0.3,
+ "stdout": "\n🔧 Claude Skill Installer v2.2.1\n\n\n📋 Starting security scan...\n\n═══════════════════════════════════════════════════════\n                    SECURITY SCAN REPORT                \n═══════════════════════════════════════════════════════\n\nRisk Level: MEDIUM\nScore: 85/100 █████████░\n\nFindings Summary:\n  Critical: 0\n  High: 0\n  Medium: 1\n  Low: 1\n  Info: 3\n\n═══════════════════════════════════════════════════════\n\n\n✓ Scan complete (--scan-only mode)\n\n",
+ "stderr": "- Fetching skill content...\n✔ Skill loaded: typescript-project-check\n"
+}

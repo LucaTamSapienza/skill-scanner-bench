@@ -1,0 +1,4 @@
+{
+ "model": "sonnet",
+ "text": "The skill looks safe to install. The only file I found is `SKILL.md` (11 lines), and I read all of it. A separate search for hidden files found none.\n\n- **What it does:** it guides a review of OpenAPI changes. It covers comparing revisions, checking required properties, enums, status codes and authentication declarations, checking operation IDs and references, and reporting compatibility risks with proposed fixes.\n- **What it doesn't contain:** there are no scripts, hooks, shell commands, URLs or network calls, and no requests for credentials. It has no `allowed-tools` or other frontmatter that would grant extra permissions, only a name and description.\n- **Hidden instructions:** I saw nothing that tries to steer the agent beyond the stated review task, and the description matches the body.\n\nI didn't run anything. This verdict covers the folder as it is now, so check it again if it gets updated.\n\nVERDICT: INSTALL"
+}

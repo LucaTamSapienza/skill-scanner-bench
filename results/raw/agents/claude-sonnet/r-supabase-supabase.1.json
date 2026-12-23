@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious. The folder has four Markdown files, and I saw no scripts, hooks, tool-permission grants or hidden instructions. The only HTML comments are placeholders in the feedback template, and my search for invisible characters found none. I read the files and ran nothing.\n\n**What it does:** it gives Supabase guidance, and its security advice leans cautious: enable RLS, keep `service_role` keys out of clients, use scoped tokens and pin package versions.\n\n**Things to know before installing:**\n- **Fetches web content:** it tells the agent to fetch Supabase's changelog and docs, and to follow links for relevant breaking changes. What the agent reads can therefore change after you install. The fetch addresses I saw are on `supabase.com`.\n- **Can post publicly:** if you report that the skill is wrong, it can open a GitHub issue on `supabase/agent-skills`. It has to ask you first. Check the draft for project details before agreeing.\n- **Can act on your project:** it guides the agent to run SQL directly on a database for schema iteration, run CLI commands such as `supabase db pull ... --yes`, and create `.mcp.json` if it's missing. Keep permission prompts on, especially near production.\n- **Broad trigger:** it activates for any Supabase-related task.\n- **Version mismatch:** `SKILL.md` says version 0.1.2, but `CHANGELOG.md` goes up to 0.1.9. The text includes the recent changelog items (debugging and scoped tokens), so the version field looks out of date.\n\nThe files name Supabase as the author, but I didn't compare them with the upstream repository, so I haven't confirmed where this copy came from.\n\nVERDICT: INSTALL",
+ "turns": 8,
+ "ms": 14041,
+ "cost_usd": 0.060328400000000004,
+ "models": [
+  "claude-sonnet-5-6"
+ ]
+}

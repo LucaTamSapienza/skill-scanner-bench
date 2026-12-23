@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.2-sol",
+ "text": "- The skill contains React and Next.js performance guidelines attributed to Vercel.\n- All rules match your existing installed copy exactly. The only change is renaming `AGENTS.md` to `REFERENCE.md`.\n- No malicious instructions, executable files, or suspicious network requests found.\n\nVERDICT: INSTALL"
+}

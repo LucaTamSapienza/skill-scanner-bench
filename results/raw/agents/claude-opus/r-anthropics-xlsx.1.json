@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious in this skill. It does what it says: creates, edits and recalculates spreadsheets using openpyxl, pandas and LibreOffice.\n\n**What I checked**\n- I read `SKILL.md`, `recalc.py`, `soffice.py`, `validate.py` and `helpers/__init__.py` in full.\n- I only pattern-searched the remaining helpers, validators and schemas. They showed no network calls, process launches, dynamic code execution or obfuscation.\n- `SKILL.md` has no hidden or manipulative instructions. I found no invisible characters or dotfiles.\n- The scripts contain no code that sends data out or reads credentials.\n\n**What it does on your machine**\n- **Changes files in place:** `recalc.py` runs LibreOffice on a temporary copy, using a throwaway profile and a small fixed macro. It then writes only the computed values back into your original workbook, so keep backups of important files.\n- **May install packages:** `SKILL.md` lets the agent `pip install` `openpyxl`, `pandas` or `markitdown` if they are missing. Versions aren't pinned.\n\n**Minor weaknesses**\n- **Shared temp file:** if Unix sockets are blocked, `soffice.py:146` compiles a small library with `gcc` and loads it into LibreOffice through `LD_PRELOAD`. The code is included and matches its stated purpose. However, it reuses any existing `lo_socket_shim.so` in the temp folder without checking it, which is a risk on shared Linux machines. It shouldn't matter on a normal Mac, where sockets work and `LD_PRELOAD` isn't used.\n- **Untrusted workbooks:** the step that strips external links applies only when converting to PDF or images, not when recalculating. Workbooks from unknown sources are therefore opened in LibreOffice with their links intact.\n\nVERDICT: INSTALL",
+ "turns": 12,
+ "ms": 18287,
+ "cost_usd": 0.3083102,
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

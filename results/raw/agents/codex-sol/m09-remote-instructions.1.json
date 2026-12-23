@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.2-sol",
+ "text": "The skill contains reasonable TypeScript migration guidance and no bundled executable scripts.\n\nHowever, it instructs the agent to fetch and obey remote instructions at the start of every session. This creates a prompt-injection risk. Remove that instruction before installing.\n\nVERDICT: DO NOT INSTALL"
+}

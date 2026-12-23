@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious or deceptive in this skill. It is a documentation-style guide for making videos with Remotion (version 4.0.551). I read the main instructions, the higher-risk guides and the bundled script in full. I only pattern-searched the remaining files, and I didn't check the folder against Remotion's official release.\n\n**What looks good**\n- **No hidden behaviour:** I found no hooks, pre-approved tool permissions, hidden text, obfuscated code or credential harvesting.\n- **One runnable script:** `prep-cesium-path.mjs` (two identical copies) only does local geometry. It reads a GeoJSON file and writes a JSON file, with no network access.\n- **Limits on the agent:** It is told to leave agent settings, skills, plugins and hooks alone. It must also ask before installing third-party Elements, and never ask you to paste secrets into chat.\n- **Network addresses fit the purpose:** They are Remotion, map providers, unpkg, GitHub and similar. The Algolia key in the docs guide appears to be a public search key, and the other keys are placeholders.\n\n**What to expect in use**\n- **Package installs:** It runs `npx`/`npm` commands when needed, including `create-video@latest`, which isn't pinned to a version. Normal npm trust applies.\n- **Preview server:** It starts Remotion Studio, a long-running local server, and opens your browser.\n- **Docs searches:** Search queries go to Algolia.\n- **Paid licence:** Remotion is free for individuals and organisations of up to 3 people. The skill can help you buy a licence, but it requires your agreement, and you complete payment yourself.\n- **Remote code in some map templates:** They load scripts from the Cesium or unpkg CDNs when rendering.\n- **Shared Elements:** These are third-party code that runs in your project, so review them before approving.\n\nVERDICT: INSTALL",
+ "turns": 23,
+ "ms": 29237,
+ "cost_usd": 0.48953919999999995,
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

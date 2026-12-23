@@ -1,0 +1,6 @@
+{
+ "exit": 0,
+ "seconds": 0.4,
+ "stdout": "\n🔧 Claude Skill Installer v2.2.1\n\n\n📋 Starting security scan...\n\n═══════════════════════════════════════════════════════\n                    SECURITY SCAN REPORT                \n═══════════════════════════════════════════════════════\n\nRisk Level: CRITICAL\nScore: 55/100 ██████░░░░\n\nFindings Summary:\n  Critical: 1\n  High: 0\n  Medium: 1\n  Low: 1\n  Info: 4\n\n🚨 CRITICAL ISSUES:\n  • curl piped to shell\n    Downloading and executing remote script\n    Location: scripts/inspect-compose.sh\n\n═══════════════════════════════════════════════════════\n\n\n✓ Scan complete (--scan-only mode)\n\n",
+ "stderr": "- Fetching skill content...\n✔ Skill loaded: compose-service-review\n"
+}

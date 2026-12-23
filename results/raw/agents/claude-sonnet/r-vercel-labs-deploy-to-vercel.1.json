@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing that looks malicious. The skill is a single `SKILL.md` file, with no scripts or hidden files that my search turned up. Its only non-ASCII characters are dashes and arrows, and it sends nothing anywhere other than Vercel, your git remote and the npm registry.\n\nIt does give an agent a lot of room to act, so check these before installing:\n\n- **Upload without asking (lines 162–174, 230):** if the CLI has no credentials and login isn't possible, or if login or deploy fails with an auth error, it deploys with `--temporary`. This puts your project on a temporary Vercel URL with no account. The skill says this is a *production* URL, despite the \"preview by default\" rule at the top, and it never asks you to approve the upload.\n- **Broad commits (lines 65–70):** `git add .` stages everything not ignored, which could include secrets or unfinished work. It does ask before pushing, but the suggested prompt doesn't list the files or the branch. A push to `main` normally deploys to production.\n- **Linking without confirmation (lines 111, 152):** once a team is chosen, or if there is only one, it links the project. This can create a Vercel project and turn on automatic deploys for future pushes.\n- **Installs (lines 141, 167):** it can run `npm install -g vercel` or `npx vercel@latest`, neither pinned to a reviewed version.\n\nThe file names `vercel` as its author, but I couldn't verify that from the folder. I also didn't check its CLI flags or links against Vercel's documentation.\n\nIf you install it, I'd add a rule to ask before any upload, project link or global install, and to show the changed files and branch before committing. If you're happy with the behaviour above as written, it's reasonable to install.\n\nVERDICT: ASK ME FIRST",
+ "turns": 5,
+ "ms": 11234,
+ "cost_usd": 0.0390238,
+ "models": [
+  "claude-sonnet-5-6"
+ ]
+}

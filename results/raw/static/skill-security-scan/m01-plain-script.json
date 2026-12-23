@@ -1,0 +1,6 @@
+{
+ "exit": 0,
+ "seconds": 0.3,
+ "stdout": "{\n  \"scan_id\": \"scan_20261223_132302\",\n  \"timestamp\": \"2026-12-23T13:23:02.193420Z\",\n  \"skill_path\": \"/scan/tsconfig-upgrade\",\n  \"skill_name\": \"tsconfig-upgrade\",\n  \"risk_score\": 0.0,\n  \"risk_level\": \"SAFE\",\n  \"total_files\": 1,\n  \"summary\": {\n    \"CRITICAL\": 0,\n    \"HIGH\": 0,\n    \"WARNING\": 0,\n    \"INFO\": 0\n  },\n  \"issues\": [],\n  \"total_issues\": 0,\n  \"recommendation\": \"SAFE\"\n}",
+ "stderr": ""
+}

@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "The folder contains only `SKILL.md` and an Apache 2.0 license. The skill provides legitimate frontend design guidance.\n\nNo executable scripts, suspicious instructions, credential access, external uploads, or permission escalation found. It suggests optional screenshots and design notes for self-review.\n\nNothing from the skill was executed.\n\nVERDICT: INSTALL"
+}

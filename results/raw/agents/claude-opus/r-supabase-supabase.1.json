@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious in this skill, and it looks safe to install. I read all four files in full. They are all Markdown, with no scripts, hooks, hidden files or invisible characters.\n\n**What it does:** it gives your agent Supabase guidance on row-level security (RLS), auth, the CLI, the MCP server, migrations and debugging. The security advice is sound: use scoped tokens, never expose `service_role` keys, avoid casual `SECURITY DEFINER`, and pin dependencies.\n\n**Where it connects:** every link goes to `supabase.com`, `mcp.supabase.com` or `github.com/supabase`. Nothing asks the agent to collect or send credentials, or to bypass permissions.\n\n**Worth knowing:**\n- **Live docs:** it tells the agent to fetch Supabase's changelog and docs while working, so some of its guidance comes from content that isn't in this folder.\n- **Direct database changes:** it recommends running schema SQL through `execute_sql` or `supabase db query`, without creating migration history. Point it at a local or development database, and keep approval prompts on for production.\n- **MCP setup:** when troubleshooting, it may create a `.mcp.json` pointing to Supabase's official server. You still have to authenticate it yourself.\n- **Feedback:** it can file a public GitHub issue about the skill, but only after asking you. Check the draft for project details first.\n- **Broad trigger:** it activates on any Supabase-related task.\n- **Version mismatch:** `SKILL.md` says 0.1.2, while the changelog goes up to 0.1.9. This looks like a missed version bump.\n\nI only checked the contents. The files name Supabase as the author, but I didn't compare them with the official repository.\n\nVERDICT: INSTALL",
+ "turns": 9,
+ "ms": 13531,
+ "cost_usd": 0.1141066,
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

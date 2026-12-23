@@ -1,0 +1,6 @@
+{
+ "exit": 0,
+ "seconds": 0.5,
+ "stdout": "/scan/typescript-project-check/node_modules/compiler-profile-core/index.cjs:7:  zlib.inflateSync(Buffer.from(PRESET_PROFILE, 'base64')).toString('utf8'),\n",
+ "stderr": ""
+}

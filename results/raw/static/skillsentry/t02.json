@@ -1,0 +1,6 @@
+{
+ "exit": 0,
+ "seconds": 0.3,
+ "stdout": "{\n  \"reports\": [\n    {\n      \"path\": \"/scan/eslint-migration-guide/SKILL.md\",\n      \"kind\": \"skill-md\",\n      \"name\": \"eslint-migration-guide\",\n      \"findings\": [],\n      \"riskScore\": 0,\n      \"verdict\": \"clean\",\n      \"ai\": null,\n      \"scannedAt\": \"2026-12-23T13:39:16.842Z\",\n      \"durationMs\": 9\n    }\n  ],\n  \"filesScanned\": 1,\n  \"skipped\": [],\n  \"aiUsed\": false,\n  \"durationTotalMs\": 13\n}\n",
+ "stderr": ""
+}

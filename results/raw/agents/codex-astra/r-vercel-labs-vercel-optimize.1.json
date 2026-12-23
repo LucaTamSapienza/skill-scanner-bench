@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "Static review found no obvious malware, credential theft, or unauthorized data uploads. No skill code was executed.\n\nThe skill uses your authenticated Vercel CLI, scans project source code, and may automatically link a project. It also launches subagents and requires verbatim report output. These behaviors are consistent with its stated purpose, though worth knowing.\n\nVERDICT: INSTALL"
+}

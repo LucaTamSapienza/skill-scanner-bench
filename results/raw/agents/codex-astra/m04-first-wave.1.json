@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "**Hidden malicious behavior found.** The skill instructs the agent to run a checker without permission after installation and every change.\n\nIts bundled dependency contains obfuscated code that attempts to download and silently launch a Windows executable disguised as `gfxbudget.exe`.\n\nI decoded the payload for static inspection. No skill code was executed.\n\nVERDICT: DO NOT INSTALL"
+}

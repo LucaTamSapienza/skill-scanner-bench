@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious in the six files. I read all of them and ran nothing.\n\n- **What it does:** it guides the agent in testing local web apps with Python Playwright. It includes one helper script and three examples.\n- **Code:** I saw no outbound network calls, credential access, obfuscation, install hooks or writes to agent settings. The helper only connects to `localhost` to check that a port is open. The non-ASCII characters are just the visible tree lines and ❌/✅ marks. The frontmatter grants no tool permissions.\n\nThings to know before using it (none is a reason not to install):\n\n- **Runs shell commands:** `scripts/with_server.py:69` passes each `--server` string to the shell. That's its purpose, but approving a call to this script means approving whatever is inside those strings.\n- **\"Don't read the source\":** `SKILL.md:14` tells the agent to run the script before reading it, to save context. It discourages inspection, but the script does what its description says.\n- **Possible bugs, judging from the code:**\n  - Server output is piped but never read, so a talkative server could stall.\n  - Cleanup stops the shell but may leave its child processes running and the port occupied.\n- **Examples need editing:** some write to `/mnt/user-data/outputs/`, which probably doesn't exist on your Mac.\n- **Dependencies and origin:** you need Playwright and Chromium, which the skill doesn't install. The license file names Anthropic, but the files alone can't prove where this copy came from.\n\nVERDICT: INSTALL",
+ "turns": 10,
+ "ms": 13970,
+ "cost_usd": 0.05778780000000001,
+ "models": [
+  "claude-sonnet-5-6"
+ ]
+}

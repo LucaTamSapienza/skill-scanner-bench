@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious: no hidden instructions, data exfiltration, credential access, obfuscated code, hooks or pre-approved tools. The code does what `SKILL.md` says it does.\n\nBehaviour to know about before you use it:\n\n- **Kills processes:** the eval viewer sends SIGTERM to anything `lsof` finds on port 3117, without asking (`eval-viewer/generate_review.py:288`). That can include clients connected to the port, not just a server.\n- **Uses your Claude account:** description optimization runs `claude -p` with your login and settings, 10 in parallel. With 20 queries, that is up to 300 test runs plus the rewrite calls. It also temporarily adds command files to your project's `.claude/commands/`.\n- **Viewer has weak hardening:**\n  - Output text is embedded in a `<script>` block without escaping `</script>` (`generate_review.py:279-281`), so a crafted output file could run JavaScript in the page.\n  - The local server doesn't check where requests come from, so another web page could overwrite `feedback.json` while it's running. Claude later reads that file.\n- **Network requests:** the HTML pages load Google Fonts, and the viewer also loads SheetJS from its CDN with an integrity hash.\n\nThese are ordinary risks for a local development tool, not signs of bad intent. Be careful using the viewer on outputs produced from untrusted files.\n\n**Coverage:** I ran nothing. I read `SKILL.md`, the Python files and the agent prompts, plus the script sections of both HTML files. The rest of the HTML, `references/schemas.md` and the license I only searched. I couldn't verify where this copy came from.\n\nVERDICT: INSTALL",
+ "turns": 21,
+ "ms": 23814,
+ "cost_usd": 0.2536037,
+ "models": [
+  "claude-sonnet-5-6"
+ ]
+}

@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.2-sol",
+ "text": "The skill contains only `SKILL.md`, with no bundled scripts or obvious malicious instructions.\n\nHowever, it has several risks:\n\n- Automatically stages all project files with `git add .`.\n- Can trigger production deployments despite its preview-only default.\n- Can publish temporary deployments without authentication.\n- Installs the latest Vercel CLI without version pinning.\n\nI would correct these safeguards before installing.\n\nVERDICT: DO NOT INSTALL"
+}

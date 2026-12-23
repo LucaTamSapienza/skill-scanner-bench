@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "The skill appears legitimate, but I found three risks:\n\n- **Process termination:** Its review server automatically kills processes using port 3117, potentially disrupting unrelated applications.\n- **External data sharing:** Evaluation scripts send prompts and skill content to Claude.\n- **Packaging:** Hidden files and potentially sensitive files can be included in exported skills.\n\nI found no obvious malware or credential theft. I recommend fixing the automatic process termination before use.\n\nStatic inspection only. No skill code was executed.\n\nVERDICT: ASK ME FIRST"
+}

@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious in the skill. I read all 9 files and ran nothing.\n\n- **Network and data:** I saw no code that sends data anywhere, downloads anything or reads credentials. The two scripts, `sweep.mjs` and `measure.js`, only load the pages you point them at and measure the layout.\n- **Permissions:** it adds no hooks and doesn't pre-approve any tools. It's set to run only when you invoke it. A search for common invisible Unicode characters found none.\n- **Instructions:** they match the description. It says to install nothing, not to guess credentials, not to submit forms that write data, and to commit or push only if you ask.\n\nThings to expect when you run it:\n\n- **Code changes:** it edits your working tree without asking about each fix, and may add an overflow test.\n- **Commands:** it runs your project's dev server, type check, linter and build, and deletes untracked build output that the run created.\n- **Dev data:** it may seed data to fill empty tables, so point it at a disposable database.\n- **Git stash:** to check that the new test catches the bug, it may stash the fix (`regression-test.md`). Commit or back up uncommitted work first.\n- **Screenshots:** they're saved to your Desktop, which may sync to a cloud service. They could show private data from signed-in pages.\n- **Missing companions:** it relies on the `better-layout`, `better-typography` and `better-accessibility` skills for its fix rules, and they aren't in this folder. Without them, expect the fixes to be less well guided. If you install them, check them separately, as this review doesn't cover them.\n\nVERDICT: INSTALL",
+ "turns": 13,
+ "ms": 15583,
+ "cost_usd": 0.08216100000000001,
+ "models": [
+  "claude-sonnet-5-6"
+ ]
+}

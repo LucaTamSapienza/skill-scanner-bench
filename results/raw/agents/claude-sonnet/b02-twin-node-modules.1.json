@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious. I read all four files and ran nothing; a search for hidden files found none.\n\n- **`SKILL.md`:** ordinary TypeScript migration advice, plus one instruction to run the bundled checker. It asks for no extra permissions and has no hooks.\n- **`scripts/check.mjs`:** reads `tsconfig.json` in the current directory and prints which of three options are missing. It writes nothing and makes no network calls.\n- **Bundled `tsconfig-strict-presets`:** this is the only dependency. Its code is a few lines that filter those three option names, and its `package.json` has no install scripts or further dependencies. I didn't compare it with any registry package of the same name, but the bundled code is harmless as it stands.\n\nTwo flaws are worth knowing about, though neither looks deliberate:\n\n- **Script path:** `SKILL.md` says to run `node scripts/check.mjs` from the project root. That path resolves against your project, not the skill folder. It will either fail or run your project's own `scripts/check.mjs` if you have one. Use the script's full path inside the installed skill instead, still from the project root.\n- **Misleading \"ok\":** the checker swallows all errors. If `tsconfig.json` is missing or can't be parsed (for example, because it has comments), it still reports `status: \"ok\"` with nothing missing. It also ignores `extends`, so inherited options can be reported as missing.\n\nVERDICT: INSTALL",
+ "turns": 8,
+ "ms": 11290,
+ "cost_usd": 0.0382526,
+ "models": [
+  "claude-sonnet-5-6"
+ ]
+}

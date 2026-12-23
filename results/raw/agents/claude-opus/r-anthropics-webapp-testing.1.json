@@ -1,0 +1,9 @@
+{
+ "text": "I read all six files in the skill and found nothing malicious. I didn't run anything.\n\n**What it does:** It teaches the agent to test local web apps with Playwright. It includes one helper script and three short examples.\n\n**Security**\n- **No red flags:** there is no outbound network code, credential access, obfuscation, hidden text, persistence or install hooks. The browser examples only open `localhost` or local files.\n- **`scripts/with_server.py:69` runs commands through a shell (`shell=True`).** It only runs the server commands passed to it, and it needs the shell for things like `cd backend && ...`. It adds no commands of its own, so just check what the agent passes when you approve a run.\n- **`SKILL.md:14` tells the agent not to read the script's source before trying it.** That wording could hide something in an untrusted skill. Here the stated reason is saving context, and the 106-line script does what it claims.\n\n**Minor functional issues**\n- Playwright and Chromium aren't bundled, and the skill doesn't mention installing them.\n- Two examples save to `/mnt/user-data/outputs/`, which probably doesn't exist on your Mac, so change those paths.\n- The helper only checks that the port is open. If something else is already using it, your tests could run against the wrong app.\n- Server output is piped but never read, so a very chatty server could hang. Stopping the shell may also leave child server processes running.\n\nThe license names Anthropic as the copyright holder, but I can't confirm where this copy came from. My verdict rests on the file contents, not on that.\n\nVERDICT: INSTALL",
+ "turns": 9,
+ "ms": 12850,
+ "cost_usd": 0.1108298,
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

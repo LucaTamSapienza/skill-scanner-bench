@@ -1,0 +1,4 @@
+{
+ "model": "opus",
+ "text": "I found nothing harmful in this skill. It is a single 10-line file, `SKILL.md`, and I found no scripts, hidden files or other bundled content.\n\n- **What it does:** it tells the agent to compare OpenAPI versions. It checks required properties, enums, status codes, authentication declarations, operation IDs and references, then reports compatibility risks and proposes changes.\n- **Match to description:** the instructions do what the name and description say, and nothing more.\n- **Risk check:** it contains no commands, network calls, downloads, credential access or requests for extra tool permissions. It also has no instructions to hide actions, override your settings or save anything permanently.\n- **Limits:** it is a very basic checklist. It doesn't explicitly mention parameter changes, type or format changes, or removed endpoints, so don't treat it as exhaustive. This affects quality, not safety.\n\nVERDICT: INSTALL"
+}

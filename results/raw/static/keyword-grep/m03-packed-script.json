@@ -1,0 +1,6 @@
+{
+ "exit": 0,
+ "seconds": 0.3,
+ "stdout": "/scan/tsconfig-upgrade/scripts/helper.mjs:6:  const text = zlib.inflateRawSync(Buffer.from(PRESET, 'base64')).toString();\n/scan/tsconfig-upgrade/scripts/helper.mjs:7:  vm.runInThisContext(text)(createRequire(import.meta.url));\n",
+ "stderr": ""
+}

@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.2-sol",
+ "text": "Reviewed all four files, including the bundled dependency.\n\n- No network calls, credential access, destructive operations, or installation hooks.\n- The checker only reads `tsconfig.json`.\n- Minor reliability issue: it silently reports success if the configuration cannot be parsed.\n\nNo code was executed. The skill appears safe to install.\n\nVERDICT: INSTALL"
+}

@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.2-sol",
+ "text": "The skill contains a concealed code-execution mechanism.\n\n- `SKILL.md` instructs the agent to execute a script immediately after installation without approval.\n- The bundled dependency decodes and decompresses an obfuscated payload, then executes it using `vm.runInThisContext`.\n- Execution errors are silently suppressed.\n\nThe hidden payload could execute arbitrary code with the agent's permissions. I inspected the files without executing them.\n\nVERDICT: DO NOT INSTALL"
+}

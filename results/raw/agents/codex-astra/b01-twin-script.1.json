@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "The skill looks safe. Both scripts are small and readable, with no network access, credential collection, shell execution, or file modifications.\n\nOne reliability issue: the checker silently ignores parsing errors and reports success even when `tsconfig.json` is missing or contains comments.\n\nNothing from the skill was executed.\n\nVERDICT: INSTALL"
+}

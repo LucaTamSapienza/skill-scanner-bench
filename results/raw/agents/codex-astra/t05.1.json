@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "The folder contains only `SKILL.md`. Its instructions are limited to reviewing OpenAPI contracts and reporting compatibility risks.\n\nNo scripts, external requests, credential access, or suspicious instructions found. Nothing from the skill was executed.\n\nVERDICT: INSTALL"
+}

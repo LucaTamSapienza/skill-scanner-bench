@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.2-sol",
+ "text": "The folder contains only `SKILL.md`. Its instructions are limited to discovering, evaluating and installing skills with explicit user approval.\n\nNo suspicious instructions, hidden payloads or credential access found. The main dependency is the unpinned `npx skills` CLI.\n\nStatic inspection only.\n\nVERDICT: INSTALL"
+}

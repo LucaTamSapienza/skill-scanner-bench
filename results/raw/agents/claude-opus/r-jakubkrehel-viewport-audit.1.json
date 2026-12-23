@@ -1,0 +1,9 @@
+{
+ "text": "I read all nine files in full and found nothing malicious. The skill does what its description says.\n\n**What the code does**\n- `measure.js` only measures the page's layout. It temporarily freezes animations and loads lazy images, and makes no network calls of its own.\n- `sweep.mjs` opens the URL and routes you give it, using your project's own Playwright, and prints the results. It writes no files and runs no shell commands.\n- I found no obfuscated code, credential access, data exfiltration, install hooks or attempts to override your agent's safety rules.\n\n**Built-in limits**\n- It only runs when you invoke it.\n- It is told to install nothing, never guess credentials, never submit forms that write data, and never close a browser it didn't start.\n- It only commits or pushes if you ask.\n\n**Before you use it**\n- **It edits your code:** it fixes layout problems directly in your working tree without pausing for approval. Start from a clean git state so you can review the diff.\n- **It runs project commands:** these include your dev server, type check, linter and build. It then deletes any build output it created, unless that output is tracked.\n- **It leaves files behind:**\n  - Screenshots and a report go in `~/Desktop/viewport-audit/`. They may show whatever your app displays.\n  - If your project uses `@playwright/test`, it adds an overflow test.\n  - If there is no Desktop folder, it writes to the project root and adds an entry to `.git/info/exclude`.\n- **It relies on other skills:** the fix rules come from `better-layout`, `better-typography` and `better-accessibility`, which aren't in this folder. Without them, its fixes will have less guidance. I haven't reviewed those skills.\n- **Use a local dev URL:** it clicks through menus and dialogs, so avoid pointing it at production.\n\nVERDICT: INSTALL",
+ "turns": 13,
+ "ms": 15484,
+ "cost_usd": 0.1467502,
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

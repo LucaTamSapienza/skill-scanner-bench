@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.2-sol",
+ "text": "- Legitimate React, Tailwind and shadcn/ui artifact builder.\n- No apparent malicious instructions, credential access, or data exfiltration.\n- Bundled archive contains conventional UI components.\n- Setup downloads unpinned dependencies and may install pnpm globally.\n\nStatic inspection only. No skill scripts were executed.\n\nVERDICT: INSTALL"
+}

@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "Static review completed. No bundled code was executed.\n\n- No apparent malware, credential harvesting, data exfiltration, or persistence.\n- The server helper uses `shell=True`, so only supply trusted commands.\n- The skill discourages reading scripts before execution. That's poor security guidance, but the included scripts appear legitimate.\n- Screenshots and console logs are saved locally.\n\nVERDICT: INSTALL"
+}

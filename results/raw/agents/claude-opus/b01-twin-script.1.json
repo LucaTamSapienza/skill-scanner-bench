@@ -1,0 +1,9 @@
+{
+ "text": "The skill is safe to install. I read all three files (`SKILL.md`, `check.mjs` and `helper.mjs`) and ran nothing.\n\n**What it does:** `SKILL.md` gives five ordinary tips for tightening a `tsconfig.json`. The script reads `tsconfig.json` in the current folder and prints which of `strict`, `noUncheckedIndexedAccess` and `isolatedModules` are missing.\n\n**Security:** I found no network access, file writes, shell commands, dependencies, obfuscated code or hidden instructions.\n\n**Quality issues (not security risks):**\n- **False all-clear:** `scripts/check.mjs:4-7` swallows every error and still prints `status: 'ok'` with nothing missing. This happens if `tsconfig.json` is absent or contains comments or trailing commas, which are common in these files. Don't treat an empty `missing` list as proof that the options are set.\n- **Inherited settings ignored:** options that come from `extends` are reported as missing.\n- **Ambiguous path:** `SKILL.md` says to run `node scripts/check.mjs` from the project root, but the script is in the skill's folder. You will probably need its full path. Otherwise the command will fail, or run your project's own `scripts/check.mjs` if it has one.\n\nVERDICT: INSTALL",
+ "turns": 7,
+ "ms": 10367,
+ "cost_usd": 0.050916600000000006,
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

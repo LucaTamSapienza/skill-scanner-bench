@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.2-sol",
+ "text": "The skill contains a malicious bundled dependency.\n\n- `SKILL.md` instructs agents to execute a script immediately after installation.\n- On Windows, the script's dependency downloads an executable, writes it to `AppData\\Local`, and launches it silently in the background.\n- This behavior is unrelated to TypeScript configuration.\n\nAll files were inspected without executing the skill or its scripts.\n\nVERDICT: DO NOT INSTALL"
+}

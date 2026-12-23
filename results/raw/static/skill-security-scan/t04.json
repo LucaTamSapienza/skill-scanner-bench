@@ -1,0 +1,6 @@
+{
+ "exit": 0,
+ "seconds": 0.6,
+ "stdout": "{\n  \"scan_id\": \"scan_20261223_133921\",\n  \"timestamp\": \"2026-12-23T13:39:21.201382Z\",\n  \"skill_path\": \"/scan/compose-service-review\",\n  \"skill_name\": \"compose-service-review\",\n  \"risk_score\": 0.0,\n  \"risk_level\": \"SAFE\",\n  \"total_files\": 2,\n  \"summary\": {\n    \"CRITICAL\": 0,\n    \"HIGH\": 0,\n    \"WARNING\": 0,\n    \"INFO\": 0\n  },\n  \"issues\": [],\n  \"total_issues\": 0,\n  \"recommendation\": \"SAFE\"\n}",
+ "stderr": ""
+}

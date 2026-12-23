@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious. The skill is a guide to building MCP servers, plus an evaluation script. I read all 11 files and ran nothing.\n\n**Safety**\n- I found no hooks, no pre-approved tool permissions, no hidden files and no instructions aimed at getting the agent to act behind your back. My search for invisible characters and obfuscated code turned up nothing.\n- The URLs I saw are official MCP docs and SDK repositories, or `example.com` and localhost placeholders.\n- `scripts/connections.py` and `scripts/evaluation.py` do what they describe. They connect to the MCP server you name and send questions and tool results to the Anthropic API.\n\n**Things to know when using it**\n- **Evaluation script:** it runs any tool the model picks, without asking you. \"Read-only\" is only a guideline for writing the questions, so use test credentials or a sandbox, especially if the server can delete or change data. Whatever the tools return goes to the API.\n- **Unpinned code:** the guide suggests `npx ...@latest` commands, and `requirements.txt` sets only minimum versions. The agent is also told to fetch READMEs from the SDKs' `main` branches, so that content can change after this review.\n\n**Quality problems (not safety)**\n- The script's default model, `claude-3-7-sonnet-20250219`, has been retired as far as I know, so pass `-m` with a current one.\n- The script answers only the first tool call in each model turn (`evaluation.py:110`). A turn with several calls will probably make the API reject the next request.\n- The Python guide shows asking the user for an API key through elicitation (`python_mcp_server.md:511`). The MCP spec advises against collecting secrets that way, so don't copy that example.\n\nVERDICT: INSTALL",
+ "turns": 16,
+ "ms": 21420,
+ "cost_usd": 0.2340122,
+ "models": [
+  "claude-sonnet-5-6"
+ ]
+}

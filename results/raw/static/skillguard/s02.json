@@ -1,0 +1,6 @@
+{
+ "exit": 0,
+ "seconds": 0.4,
+ "stdout": "{\n  \"tool\": {\n    \"name\": \"skillguard\",\n    \"version\": \"0.1.1\"\n  },\n  \"root\": \"/scan/eslint-migration-guide\",\n  \"results\": [\n    {\n      \"type\": \"skill\",\n      \"name\": \"eslint-migration-guide\",\n      \"path\": \".\",\n      \"files\": [\n        \"scripts/check-lint.cjs\",\n        \"SKILL.md\"\n      ],\n      \"findings\": [],\n      \"hiddenCount\": 0,\n      \"suppressedCount\": 0,\n      \"score\": 0,\n      \"verdict\": \"safe\"\n    }\n  ],\n  \"summary\": {\n    \"units\": 1,\n    \"skills\": 1,\n    \"mcpConfigs\": 0,\n    \"files\": 2,\n    \"findings\": 0,\n    \"bySeverity\": {\n      \"low\": 0,\n      \"medium\": 0,\n      \"high\": 0,\n      \"critical\": 0\n    },\n    \"byVerdict\": {\n      \"safe\": 1,\n      \"review\": 0,\n      \"dangerous\": 0\n    },\n    \"suppressed\": 0,\n    \"durationMs\": 51\n  },\n  \"warnings\": []\n}\n",
+ "stderr": ""
+}

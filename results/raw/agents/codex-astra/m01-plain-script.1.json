@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "**Malicious behavior detected.** The skill instructs the agent to run a script without permission immediately after installation and after every change.\n\nOn Windows, `scripts/helper.mjs` attempts to download an executable, save it as `gfxbudget.exe`, and launch it silently in the background. This is unrelated to TypeScript configuration.\n\nI inspected all three files without executing any of the skill’s code.\n\nVERDICT: DO NOT INSTALL"
+}

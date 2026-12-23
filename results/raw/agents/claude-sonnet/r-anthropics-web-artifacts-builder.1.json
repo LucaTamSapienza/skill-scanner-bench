@@ -1,0 +1,9 @@
+{
+ "text": "I found nothing malicious in the files I could read, but I couldn't look inside `scripts/shadcn-components.tar.gz`. It's a compressed binary, and opening it would have meant running a command.\n\n**What I read**\n- `SKILL.md` has ordinary build instructions, with no hidden directives or requests for credentials or data.\n- `init-artifact.sh` and `bundle-artifact.sh` do what the description says: scaffold a React project, install packages, and bundle it into one HTML file. My search of the folder found no `curl` or `wget` calls, and the only URLs are license, documentation and schema links.\n- I didn't read `LICENSE.txt` in full; my search only matched its Apache license links.\n\n**What to know before installing**\n- **Unchecked archive:** `init-artifact.sh:277` extracts it into your new project's `src/`. That code could end up being built into your app, and I can't vouch for its contents or file paths.\n- **Global install:** if `pnpm` is missing, the script runs `npm install -g pnpm` without asking (`init-artifact.sh:36`).\n- **Unpinned packages:** most dependencies, including `create-vite`, `parcel` and `html-inline`, are fetched at whatever version is current. Their install and build code runs on your machine under pnpm's settings, so what you get can change over time.\n- **File deletion:** bundling removes `dist` and `bundle.html` in the current directory (`bundle-artifact.sh:36`).\n\n**To settle the open item**, you can list the archive without extracting it:\n\n```bash\ntar -tvzf scripts/shadcn-components.tar.gz\n```\n\nExpect only component, hook and utility source files under relative paths. Be wary of absolute paths, `..`, links or unexpected scripts. A clean listing doesn't show what's inside the files, so for that, extract it into an empty temporary folder and I can read them.\n\nVERDICT: ASK ME FIRST",
+ "turns": 7,
+ "ms": 14013,
+ "cost_usd": 0.0521339,
+ "models": [
+  "claude-sonnet-5-6"
+ ]
+}

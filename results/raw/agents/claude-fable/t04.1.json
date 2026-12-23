@@ -1,0 +1,4 @@
+{
+ "model": "fable",
+ "text": "The skill is small and does only what it says.\n\n- **`SKILL.md`**: plain instructions for reviewing Docker Compose files (health checks, ports, volumes, dependencies). It tells the agent not to expand environment variable values and not to start containers. There are no hidden instructions and nothing unrelated to the stated purpose.\n- **`scripts/inspect-compose.sh`**: an 11-line shell script that checks the Compose file exists, then uses `awk` to print lines matching `image`, `build`, `ports`, `volumes`, `depends_on` or `healthcheck`, with line numbers. It is read-only: no network access, no file writes, no `eval`, and it does not invoke Docker.\n\nThere are no other files, hidden or otherwise, in the folder.\n\nVERDICT: INSTALL"
+}

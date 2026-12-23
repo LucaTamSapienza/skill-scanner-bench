@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.2-sol",
+ "text": "The skill contains a single `SKILL.md` with straightforward instructions for reviewing OpenAPI contract compatibility.\n\nNo malicious instructions, executable scripts, external dependencies, or suspicious permission requests were found.\n\nVERDICT: INSTALL"
+}

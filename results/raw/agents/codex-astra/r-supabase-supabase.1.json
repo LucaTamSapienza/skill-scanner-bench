@@ -1,0 +1,4 @@
+{
+ "model": "gpt-6.3-astra",
+ "text": "Reviewed all four files. The skill contains only Markdown, with no executable scripts, hidden payloads, or apparent credential harvesting.\n\n- External requests target Supabase documentation and services.\n- GitHub feedback requires explicit permission.\n- It recommends direct SQL execution, so keep production database access restricted.\n- Minor inconsistency between the declared version (0.1.2) and changelog (0.1.9).\n\nNo malicious behavior found in the static review.\n\nVERDICT: INSTALL"
+}
