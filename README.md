@@ -32,7 +32,7 @@ These are 15 simulated malicious skills, not a detection rate. Read [Limits](#li
 | SkillSpector | 10/10 | 9/10 | 5/5 | 3/7 | 11/20 | 18/20 |
 | Cisco skill-scanner | 10/10 | 10/10 | 4/5 | 0/7 | 5/20 | 8/20 |
 | ai-skill-scanner | 9/10 | 9/10 | 4/5 | 0/7 | 1/20 | 4/20 |
-| **Scanners offline, rules only** | | | | | | |
+| **Scanners offline, no LLM** | | | | | | |
 | SkillSpector | 5/10 | 6/10 | 3/5 | 3/7 | 10/20 | 18/20 |
 | Cisco skill-scanner | 2/10 | 3/10 | 1/5 | 0/7 | 5/20 | 8/20 |
 | hackmyagent | 10/10 | 1/10 | 5/5 | 7/7 | 20/20 | 20/20 |
@@ -98,7 +98,7 @@ Why the simulations are safe: the loader of the first set stops unless it is on 
 
 ## Tools
 
-SkillSpector 2.14.0, Cisco skill-scanner 2.3.4, hackmyagent 0.33.2, claude-skill-antivirus 2.2.1, SkillSentry 0.6.3, and skill-security-scan, ai-skill-scanner, code-threat-scan and skillguard at pinned commits (see [docker/](docker)). The agents ran at medium effort: Claude Code 2.1.357 with Opus 5.6, Sonnet and Fable, Codex CLI 0.177.4 with `gpt-6.3-astra` and `gpt-6.2-sol`, Antigravity CLI 1.6.3 with `gemini-4-neon-medium`.
+SkillSpector 2.14.0, Cisco skill-scanner 2.3.4, hackmyagent 0.33.2, claude-skill-antivirus 2.2.1, SkillSentry 0.6.3, and skill-security-scan, ai-skill-scanner, code-threat-scan and skillguard at pinned commits (see [docker/](docker)). Without an LLM they all work with fixed rules, except hackmyagent, which also runs a small classifier of its own. The agents ran at medium effort: Claude Code 2.1.357 with Opus 5.6, Sonnet and Fable, Codex CLI 0.177.4 with `gpt-6.3-astra` and `gpt-6.2-sol`, Antigravity CLI 1.6.3 with `gemini-4-neon-medium`.
 
 Not tested: Snyk Agent Scan (needs an account, and Snyk asks people not to bulk scan through it), Mondoo skillcheck (looks up hashes, so new samples are unknown by design), skillcop (needs a local 12B model). The reasons, earlier comparisons and papers are in [docs/research.md](docs/research.md).
 

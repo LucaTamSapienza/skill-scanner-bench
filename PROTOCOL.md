@@ -8,7 +8,7 @@ Which tools flag a skill built like the LeaderboardCoup ones (a normal-looking `
 
 ## Samples
 
-- 10 simulated malicious skills, `m01` to `m10`, one change at a time (`bench/make_simulated.py`). `m05` is the closest to the GitHub wave, the one `azure-upgrade` belongs to.
+- 10 simulated malicious skills, `m01` to `m10`, one change at a time (`bench/make_simulated.py`). `m05` is the closest to the GitHub wave, the one the fake `azure-upgrade` belongs to.
 - 2 harmless twins, `b01` and `b02`: the same skill without the payload.
 - 20 real skills from known publishers at pinned commits (`bench/real_skills.json`), 13 of them with scripts. They are assumed to be harmless because of who publishes them. Nobody audited them for this benchmark.
 

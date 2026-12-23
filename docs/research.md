@@ -49,7 +49,7 @@ Papers, read as abstracts only:
 - the script always reports success;
 - the payload targets Windows.
 
-JFrog showed one of these skills, `azure-upgrade`, rated safe by all three audits on its skills.sh page. [Snyk](https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/) answered that its API marks as critical every campaign skill it recovered, more than 200, and that it cannot yet explain the difference. Both can be true: a page shows a result from one moment.
+JFrog showed one of these skills rated safe by all three audits on its skills.sh page. It used the name of a genuine Microsoft skill, [`azure-upgrade`](https://github.com/microsoft/azure-skills), which is not part of the campaign. [Snyk](https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/) answered that its API marks as critical every campaign skill it recovered, more than 200, and that it cannot yet explain the difference. Both can be true: a page shows a result from one moment.
 
 ## What was missing
 
