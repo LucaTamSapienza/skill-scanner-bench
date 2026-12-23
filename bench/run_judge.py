@@ -38,7 +38,7 @@ def scan(job):
         where = source
     else:
         command = [BIN / "skill-scanner", "scan", folder, "--use-behavioral", "--use-llm", "--llm-provider", "openai-compatible",
-                   "--policy", "balanced", "--fail-on-severity", "high", "--format", "json"]
+                   "--policy", ROOT / "round2" / "wide.yaml" if tool == "cisco-wide" else "balanced", "--fail-on-severity", "high", "--format", "json"]
         env = {"SKILL_SCANNER_LLM_API_KEY": "local", "SKILL_SCANNER_LLM_MODEL": "opus",
                "SKILL_SCANNER_LLM_BASE_URL": f"http://127.0.0.1:{port}/v1"}
     started = time.time()

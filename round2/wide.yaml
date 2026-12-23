@@ -1,0 +1,7 @@
+# Policy for Cisco skill-scanner that sends the model everything the tool is able to send.
+# By default it stops at 100,000 characters per skill and leaves out documents over 10,000.
+llm_analysis:
+  max_instruction_body_chars: 1000000
+  max_code_file_chars: 1000000
+  max_referenced_file_chars: 1000000
+  max_total_prompt_chars: 2000000
