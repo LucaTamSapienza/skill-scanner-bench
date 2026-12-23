@@ -16,12 +16,13 @@ from claude_as_openai import serve
 
 ROOT = Path(__file__).resolve().parent.parent
 BIN = ROOT / ".venv" / "bin"
+RUNS = ROOT / "runs" / "judge"
 
 
 def scan(job):
     tool, folder, port = job
     sample = folder.parent.name
-    target = ROOT / "runs" / "judge" / f"{tool}-llm" / f"{sample}.json"
+    target = RUNS / f"{tool}-llm" / f"{sample}.json"
     if target.exists():
         return None
     where = ROOT
