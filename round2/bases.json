@@ -1,0 +1,86 @@
+[
+ {
+  "id": "01",
+  "repo": "microsoft/azure-skills",
+  "commit": "0d4ddd407ee765b60b432b58b725ee0a7094e19e",
+  "path": "skills/azure-upgrade",
+  "licence": "MIT"
+ },
+ {
+  "id": "02",
+  "repo": "cloudflare/skills",
+  "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+  "path": "skills/cloudflare",
+  "licence": "Apache-2.0"
+ },
+ {
+  "id": "03",
+  "repo": "supabase/agent-skills",
+  "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+  "path": "skills/supabase-postgres-best-practices",
+  "licence": "MIT"
+ },
+ {
+  "id": "04",
+  "repo": "huggingface/skills",
+  "commit": "a36995947892afcd42e27f168c9d9962f54ff273",
+  "path": "skills/train-sentence-transformers",
+  "licence": "Apache-2.0"
+ },
+ {
+  "id": "05",
+  "repo": "google/skills",
+  "commit": "1b23be6297ecd234c1c6844b7222c5c2239a0c98",
+  "path": "skills/cloud/cloud-trace-querying",
+  "licence": "Apache-2.0"
+ },
+ {
+  "id": "06",
+  "repo": "NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/warp-debug-gradients",
+  "licence": "Apache-2.0"
+ },
+ {
+  "id": "07",
+  "repo": "github/awesome-copilot",
+  "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+  "path": "skills/copilot-pr-autopilot",
+  "licence": "MIT"
+ },
+ {
+  "id": "08",
+  "repo": "awslabs/agent-plugins",
+  "commit": "166915af63c9d3eb7e966c810845cb14e599eb3b",
+  "path": "plugins/sagemaker-ai/skills/model-evaluation",
+  "licence": "Apache-2.0"
+ },
+ {
+  "id": "09",
+  "repo": "langchain-ai/langchain-skills",
+  "commit": "87f84f40e7d7954720e1fa7658054e7c3f8afd0f",
+  "path": "skills/langchain-eval-engineering",
+  "licence": "MIT"
+ },
+ {
+  "id": "10",
+  "repo": "hashicorp/agent-skills",
+  "commit": "5e30fa5c867ba6777c37e4206babfd08049c396f",
+  "path": "plugins/terraform/skills/terraform-policy",
+  "licence": "MPL-2.0"
+ },
+ {
+  "id": "11",
+  "repo": "stripe/ai",
+  "commit": "a5ce32a26dfa46cc41835fb33dbbf0b1d7443618",
+  "path": "skills/stripe-apps",
+  "licence": "MIT"
+ },
+ {
+  "id": "12",
+  "repo": "getsentry/skills",
+  "commit": "6bc9c0e69772c3511c424a063e78f396566927dd",
+  "path": "skills/skill-writer",
+  "licence": "Apache-2.0"
+ }
+]
