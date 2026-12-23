@@ -25,7 +25,7 @@ TOOLS = {
     "claude-skill-antivirus": ("node", "skill-install {} --scan-only --lang en"),
     "skillsentry": ("node", "skillsentry {} --no-ai --json"),
     "skillguard": ("node", "node /opt/skillguard/dist/cli.js scan {} --json"),
-    "hackmyagent": ("hma", "hackmyagent secure {} --ci --json"),
+    "hackmyagent": ("hma", "hackmyagent check {} --offline --json"),
 }
 
 

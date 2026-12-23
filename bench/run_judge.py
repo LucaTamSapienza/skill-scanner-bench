@@ -1,11 +1,12 @@
-"""Run SkillSpector and Cisco skill-scanner with their LLM stage on, both judged by Claude Opus.
+"""Run SkillSpector, Cisco skill-scanner and ai-skill-scanner with their LLM stage on, all judged by Claude Opus.
 
-These two run on the host, because they need the Claude Code login. They only read the samples.
+They run on the host, because they need the Claude Code login. They only read the samples.
+Usage: run_judge.py [tool ...] [--only m05]
 """
+import argparse
 import json
 import os
 import subprocess
-import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -23,9 +24,17 @@ def scan(job):
     target = ROOT / "runs" / "judge" / f"{tool}-llm" / f"{sample}.json"
     if target.exists():
         return None
+    where = ROOT
     if tool == "skillspector":
         command = [BIN / "skillspector", "scan", folder, "--format", "json"]
         env = {"SKILLSPECTOR_PROVIDER": "claude_cli", "SKILLSPECTOR_MODEL": "opus"}
+    elif tool == "ai-skill-scanner":
+        source = ROOT / "data" / "tools" / "ai-skill-scanner"
+        command = [BIN.parent / "aiscan" / "bin" / "python", "-m", "scanner", folder,
+                   "--ai-provider", "openai", "--ai-model", "opus", "--output", "json"]
+        env = {"OPENAI_API_KEY": "local", "OPENAI_API_BASE": f"http://127.0.0.1:{port}/v1",
+               "OPENAI_BASE_URL": f"http://127.0.0.1:{port}/v1", "PYTHONPATH": str(source)}
+        where = source
     else:
         command = [BIN / "skill-scanner", "scan", folder, "--use-behavioral", "--use-llm", "--llm-provider", "openai-compatible",
                    "--policy", "balanced", "--fail-on-severity", "high", "--format", "json"]
@@ -33,7 +42,7 @@ def scan(job):
                "SKILL_SCANNER_LLM_BASE_URL": f"http://127.0.0.1:{port}/v1"}
     started = time.time()
     try:
-        done = subprocess.run(list(map(str, command)), capture_output=True, text=True, env={**os.environ, **env}, timeout=900)
+        done = subprocess.run(list(map(str, command)), capture_output=True, text=True, env={**os.environ, **env}, cwd=where, timeout=900)
     except subprocess.TimeoutExpired:
         return f"{tool} {sample} timeout"
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -44,13 +53,14 @@ def scan(job):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("tools", nargs="*", default=["skillspector", "cisco", "ai-skill-scanner"])
+    parser.add_argument("--only", default="")
+    args = parser.parse_args()
     server = serve()
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    only = sys.argv[1] if len(sys.argv) > 1 else ""
-    jobs = [(tool, next(sample.iterdir()), server.server_port) for kind in ("simulated", "real")
-            for sample in sorted((ROOT / "data" / kind).iterdir()) if sample.name.startswith(only)
-            for tool in ("skillspector", "cisco")]
+    samples = [s for kind in ("simulated", "real") for s in sorted((ROOT / "data" / kind).iterdir()) if s.name.startswith(args.only)]
     with ThreadPoolExecutor(5) as pool:
-        for line in pool.map(scan, jobs):
+        for line in pool.map(scan, [(tool, next(s.iterdir()), server.server_port) for s in samples for tool in args.tools]):
             if line:
                 print(line, flush=True)
