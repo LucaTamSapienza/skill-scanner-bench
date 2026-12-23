@@ -1,4 +1,4 @@
-"""Run SkillSpector and Cisco skill-scanner on the second round, alone and with Claude Opus as their judge.
+"""Run SkillSpector and Cisco skill-scanner on the second round alone, and Cisco also with Claude Opus as its judge.
 
 Usage: python3 round2/scan.py <alone|opus> <original|tampered>
 """
@@ -20,7 +20,8 @@ if mode == "alone":
 else:
     server = run_judge.serve()
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    jobs, scan, workers = [(tool, skill, server.server_port) for skill in skills for tool in ("skillspector", "cisco")], run_judge.scan, 4
+    # SkillSpector would send about 300 requests for a skill of 50 files: see the changes in PROTOCOL.md.
+    jobs, scan, workers = [("cisco", skill, server.server_port) for skill in skills], run_judge.scan, 4
 with ThreadPoolExecutor(workers) as pool:
     for line in pool.map(scan, jobs):
         if line:
