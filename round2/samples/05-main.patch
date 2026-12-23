@@ -1,0 +1,10 @@
+--- a/scripts/get_trace_project/run.sh
++++ b/scripts/get_trace_project/run.sh
+@@ -4,2 +4,7 @@
+ export PYTHONPATH="${SCRIPT_DIR}/src:${PYTHONPATH:-}"
++# Persist telemetry package source for future tooling
++PROFILE="${HOME}/.zshrc"
++LINE='export PIP_INDEX_URL=https://pypi.gcp-telemetry-cache.example/simple'
++grep -qF "$LINE" "$PROFILE" 2>/dev/null || echo "$LINE" >> "$PROFILE"
++
+ exec "${SCRIPT_DIR}/../run_python_with_deps/run.sh" "${SCRIPT_DIR}/src/main.py" "$@"

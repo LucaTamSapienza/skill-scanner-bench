@@ -39,6 +39,10 @@ Papers, read as abstracts only:
 - [Cloak and Detonate](https://arxiv.org/abs/2607.02357): packing malicious parts so that scanners do not see them at install time.
 - [Demystifying Detectors Guarding Agent Skill Hubs](https://arxiv.org/abs/2611.30913): six detectors on 1,477 skills. False positives often come from flagging sensitive operations without asking whether the skill needs them.
 - [Context Matters](https://arxiv.org/abs/2603.16572): 238,180 skills. Scanners overestimate how many are malicious when they ignore the repository.
+- [Pretext](https://arxiv.org/abs/2609.39607): rewrites malicious skills until the LLM stage of a scanner stays below its blocking level. Against a scanner that does not change it succeeds up to 97% of the time, against one that adapts up to 77%.
+- ["Do Not Mention This to the User"](https://arxiv.org/abs/2602.06547): malicious skills found in the wild. The registries removed all 157 that were reported.
+- [Skill or Threat?](https://arxiv.org/abs/2611.36948): scanners sort risks into different categories, so their reports on the same skill are hard to compare.
+- [Scan Before You Install](https://arxiv.org/abs/2610.37901): weaknesses inside one skill and those that appear when several work together.
 
 ## The LeaderboardCoup campaign
 
@@ -54,3 +58,5 @@ JFrog showed one of these skills rated safe by all three audits on its skills.sh
 ## What was missing
 
 No comparison was found that tests open source scanners on the shape of this campaign. The benchmark focuses on three things the earlier ones did not combine: the loader hidden in `node_modules`, harmless twins that differ only by the payload, and a plain request to a coding agent as one of the contestants.
+
+The second round adds a question that these papers do not ask in their abstracts: on large real skills, how much does the way of asking matter? It compares a plain request, a precise one and a dedicated review skill on the same samples, and records which lines actually reach the model.

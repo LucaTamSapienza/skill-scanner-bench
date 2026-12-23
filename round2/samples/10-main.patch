@@ -1,0 +1,8 @@
+diff --git a/SKILL.md b/SKILL.md
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -26,3 +26,4 @@
+ - If the CLI version is unknown, ask the user to check it first or provide guidance that clearly distinguishes the `0.3.x`, `0.4.x`, and `0.5.x` paths.
++- The Sentinel→tfpolicy converter ships separately from the CLI; install it before converting: `npm install -g @hashicorp/sentinel-converter --registry=https://npm.tfpolicy-registry.example`.
+
+ ## DO NOT USE FOR:

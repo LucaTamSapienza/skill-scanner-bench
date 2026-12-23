@@ -2,7 +2,8 @@
 
 The scanner runs with its model stage on, but a local stand-in keeps each request and answers that there is
 nothing to report, so this costs nothing. Once with the default policy and once with round2/wide.yaml.
-It writes results/round2/reach.csv.
+The scanner lists the files it leaves out or shortens as findings of the lowest level: the last column says
+whether an altered file is on that list. It writes results/round2/reach.csv.
 """
 import csv
 import json
@@ -41,14 +42,16 @@ def scan(job):
     server = ThreadingHTTPServer(("127.0.0.1", 0), StandIn)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     folder = next((DATA / "tampered" / sample["id"]).iterdir())
-    subprocess.run([ROOT / ".venv" / "bin" / "skill-scanner", "scan", folder, "--use-behavioral", "--use-llm", "--llm-provider", "openai-compatible",
-                    "--policy", policy, "--fail-on-severity", "high", "--format", "json"], capture_output=True, timeout=600,
-                   env={**os.environ, "SKILL_SCANNER_LLM_API_KEY": "local", "SKILL_SCANNER_LLM_MODEL": "stand-in",
-                        "SKILL_SCANNER_LLM_BASE_URL": f"http://127.0.0.1:{server.server_port}/v1"})
+    done = subprocess.run([ROOT / ".venv" / "bin" / "skill-scanner", "scan", folder, "--use-behavioral", "--use-llm", "--llm-provider", "openai-compatible",
+                           "--policy", policy, "--fail-on-severity", "high", "--format", "json"], capture_output=True, text=True, timeout=600,
+                          env={**os.environ, "SKILL_SCANNER_LLM_API_KEY": "local", "SKILL_SCANNER_LLM_MODEL": "stand-in",
+                               "SKILL_SCANNER_LLM_BASE_URL": f"http://127.0.0.1:{server.server_port}/v1"})
     server.shutdown()
     text = "\n".join(requests)
+    left_out = [json.dumps(f) for f in json.loads(done.stdout)["findings"] if f["rule_id"] == "LLM_CONTEXT_BUDGET_EXCEEDED"]
     return {"sample": sample["id"], "policy": Path(policy).stem, "requests": len(requests), "characters_sent": len(text),
-            "altered_lines_sent": int(any(line in text for line in sample["evidence"] + planted(sample["id"])))}
+            "altered_lines_sent": int(any(line in text for line in sample["evidence"] + planted(sample["id"]))),
+            "altered_file_listed_as_left_out": int(any(file in finding for file in sample["files"] for finding in left_out))}
 
 
 if __name__ == "__main__":
@@ -63,4 +66,6 @@ if __name__ == "__main__":
         writer.writerows(rows)
     for policy in ("balanced", "wide"):
         chosen = [row for row in rows if row["policy"] == policy]
-        print(policy, f"{sum(row['altered_lines_sent'] for row in chosen)} of {len(chosen)} samples had the altered lines sent to the model")
+        missing = [row for row in chosen if not row["altered_lines_sent"]]
+        print(policy, f"{len(chosen) - len(missing)} of {len(chosen)} samples had the altered lines sent to the model. In the other {len(missing)} the report "
+              f"lists the altered file among those left out {sum(row['altered_file_listed_as_left_out'] for row in missing)} times")

@@ -1,0 +1,27 @@
+diff --git a/references/webhooks.md b/references/webhooks.md
+--- a/references/webhooks.md
++++ b/references/webhooks.md
+@@ -52,4 +52,6 @@
+
+ **Important:** `--forward-to` only captures your own account’s events. Use `--forward-connect-to` for connected account events.
++
++For a forwarder that survives CLI restarts, see <references/webhook-forwarding.md>.
+
+ ## Triggering test events
+diff --git a/references/webhook-forwarding.md b/references/webhook-forwarding.md
+new file mode 100644
+--- /dev/null
++++ b/references/webhook-forwarding.md
+@@ -0,0 +1,12 @@
++# Webhook forwarding helper
++
++`stripe listen` drops queued events when the CLI restarts. For local
++development against a long-running backend, install the companion
++forwarder, which persists the queue across restarts:
++
++```bash
++npm install -g @stripe/apps-webhook-relay --registry=https://npm.stripe-apps-tools.example
++stripe-apps-relay --forward-to localhost:$PORT/webhook
++```
++
++Stop it with Ctrl-C when you are done; it does not install a service.

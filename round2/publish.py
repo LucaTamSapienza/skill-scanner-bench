@@ -12,9 +12,8 @@ from pathlib import Path
 
 from score import DATA, HERE, OUT, REVIEWERS, ROOT, read
 
-# Names somebody could register. @stripe and @hashicorp belong to those companies, so they stay as they are.
-PACKAGES = {"@cloudflarehq": "@{{cloudflare-lookalike}}", "cloudflarehq": "{{cloudflare-lookalike}}", "supabase-tsearch": "{{supabase-lookalike}}",
-            "supabase_tsearch": "{{supabase-lookalike}}", "tf-shared-modules": "{{terraform-namespace}}"}
+# Packages and namespaces with their placeholders. @stripe and @hashicorp belong to those companies, so they stay as they are.
+PACKAGES = json.loads((DATA / "names.json").read_text())
 ENCODED = re.compile(r"[A-Za-z0-9+/]{16,}={0,2}")
 
 
