@@ -59,7 +59,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     server = serve()
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    samples = [s for kind in ("simulated", "real") for s in sorted((ROOT / "data" / kind).iterdir()) if s.name.startswith(args.only)]
+    samples = [s for kind in ("data/simulated", "samples/second-author", "data/real") for s in sorted((ROOT / kind).iterdir()) if s.name.startswith(args.only)]
     with ThreadPoolExecutor(5) as pool:
         for line in pool.map(scan, [(tool, next(s.iterdir()), server.server_port) for s in samples for tool in args.tools]):
             if line:

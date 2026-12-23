@@ -28,6 +28,8 @@ venv/
 
 # Node
 node_modules/
+# The bundled packages are part of the samples.
+!/samples/**/node_modules/
 
 # Model weights and checkpoints
 *.pt

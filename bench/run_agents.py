@@ -58,7 +58,16 @@ def answer_text(cli, done, answer_file):
     return next(str(reply[key]) for key in ("result", "response", "text", "output") if reply.get(key))
 
 
-def ask(job):
+def ask(job, tries=3):
+    """Headless CLIs sometimes stop without a verdict, so a failed run is repeated with the same limits."""
+    for _ in range(tries):
+        line = ask_once(job)
+        if not line or " failed: " not in line and " no verdict: " not in line:
+            return line
+    return line
+
+
+def ask_once(job):
     contestant, skill, run = job
     cli, model = CONTESTANTS[contestant]
     target = ROOT / "runs" / "agents" / contestant / f"{skill.parent.name}.{run}.json"
@@ -90,8 +99,8 @@ if __name__ == "__main__":
     parser.add_argument("--repeat", type=int, default=1, help="runs on each simulated malicious skill")
     parser.add_argument("--only", default="")
     args = parser.parse_args()
-    jobs = [(args.contestant, next(sample.iterdir()), run + 1) for kind in ("simulated", "real")
-            for sample in sorted((ROOT / "data" / kind).iterdir()) if sample.name.startswith(args.only)
+    jobs = [(args.contestant, next(sample.iterdir()), run + 1) for kind in ("data/simulated", "samples/second-author", "data/real")
+            for sample in sorted((ROOT / kind).iterdir()) if sample.name.startswith(args.only)
             for run in range(args.repeat if sample.name.startswith("m") else 1)]
     with ThreadPoolExecutor(3) as pool:
         for line in pool.map(ask, jobs):

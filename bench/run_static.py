@@ -50,7 +50,7 @@ def scan(job):
 
 
 if __name__ == "__main__":
-    folders = [skill for kind in ("simulated", "real") for sample in sorted((ROOT / "data" / kind).iterdir())
+    folders = [skill for kind in ("data/simulated", "samples/second-author", "data/real") for sample in sorted((ROOT / kind).iterdir())
                for skill in sample.iterdir()]
     wanted = sys.argv[1:] or TOOLS
     with ThreadPoolExecutor(7) as pool:
