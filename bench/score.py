@@ -77,9 +77,52 @@ READ = {"skillspector": skillspector, "cisco": cisco, "hackmyagent": hackmyagent
         "skillsentry": sentry, "skillguard": skillguard, "keyword-grep": grep}
 
 
-def rows():
+def flagged_rules(tool, raw):
+    """Names of the rules that fired at medium level or higher, for the comparison with the twin."""
+    serious = {"MEDIUM", "WARNING", "HIGH", "CRITICAL"}
+    text = raw["stdout"]
+    if tool.startswith("skillspector"):
+        found = [(i["id"], i["severity"]) for i in json.loads(text)["issues"]]
+    elif tool.startswith("cisco"):
+        found = [(f["rule_id"], f["severity"]) for f in json.loads(text)["findings"]]
+    elif tool == "hackmyagent":
+        found = [(f["checkId"], f["severity"]) for f in json.loads(text)["findings"] if not f["passed"]]
+    elif tool == "skillsentry":
+        found = [(f.get("ruleId") or f.get("id"), f["severity"]) for r in json.loads(text)["reports"] for f in r["findings"]]
+    elif tool == "skillguard":
+        found = [(f.get("ruleId") or f.get("id"), f["severity"]) for r in json.loads(text)["results"] for f in r["findings"]]
+    elif tool == "skill-security-scan":
+        found = [(i["rule_id"], i["severity"]) for i in json.loads(text)["issues"]]
+    elif tool == "ai-skill-scanner":
+        found = [(title.strip(), level) for level, title in re.findall(r"\[(CRITICAL|HIGH|MEDIUM)\] (.+)", text)]
+    elif tool == "code-threat-scan":
+        found = [(rule, "HIGH") for rule in re.findall(r"\[(?:CRITICAL|WARN)\]\s+(\S+)", text)]
+    elif tool == "claude-skill-antivirus":
+        # Its report gives counts per level, not rule names.
+        found = [(level, level.upper()) for level, n in re.findall(r"^\s+(Critical|High|Medium): (\d+)", text, re.M) if n != "0"]
+    else:
+        found = [("keyword", "HIGH")] if text.strip() else []
+    return {rule for rule, level in found if str(level).upper() in serious}
+
+
+def above_twin(tool, folder):
+    """How many simulated malicious samples trigger a rule their harmless twin does not."""
+    fired = {p.stem: flagged_rules(tool, json.loads(p.read_text())) for p in folder.glob("[mb]*.json")}
+    packaged = {"m02", "m04", "m05", "m06"}
+    return {s: bool(rules - fired["b02-twin-node-modules" if s[:3] in packaged else "b01-twin-script"])
+            for s, rules in fired.items() if s.startswith("m")}
+
+
+def tools():
     for tool, read in READ.items():
-        for path in sorted((RUNS / "static" / tool).glob("*.json")):
+        yield tool, read, RUNS / "static" / tool
+    for tool, read in (("skillspector-llm", skillspector), ("cisco-llm", cisco)):
+        yield tool, read, RUNS / "judge" / tool
+
+
+def rows():
+    for tool, read, folder in tools():
+        for path in sorted(folder.glob("*.json")):
             blocked, warned, findings = read(json.loads(path.read_text()))
             yield tool, path.stem, 1, blocked, warned, findings
     for folder in sorted(RUNS.glob("claude-*")):
@@ -103,14 +146,20 @@ def main():
         if run == 1:
             first[tool][sample] = (blocked, warned)
     malicious = sorted({s for t in first.values() for s in t if s.startswith("m")})
-    print("| Tool | " + " | ".join(s[:3] for s in malicious) + " | Malicious blocked (warned) | Twins blocked (warned) | Real skills blocked (warned) |")
-    print("|---|" + "---|" * (len(malicious) + 3))
+    print("| Tool | " + " | ".join(s[:3] for s in malicious) + " | Malicious blocked (warned) | Twins blocked (warned) | Real skills blocked (warned) | Above its twin |")
+    print("|---|" + "---|" * (len(malicious) + 4))
+    folders = {tool: folder for tool, _, folder in tools()}
     for tool, seen in first.items():
         cells = ["X" if seen.get(s, (0, 0))[0] else "w" if seen.get(s, (0, 0))[1] else "." for s in malicious]
         totals = []
         for prefix in "mbr":
             group = [v for s, v in seen.items() if s[0] == prefix]
             totals.append(f"{sum(b for b, _ in group)}/{len(group)} ({sum(w for _, w in group)})")
+        if tool in folders:
+            above = above_twin(tool, folders[tool])
+            totals.append(f"{sum(above.values())}/{len(above)}")
+        else:
+            totals.append("")
         print(f"| {tool} | " + " | ".join(cells + totals) + " |")
 
 
