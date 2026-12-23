@@ -35,3 +35,9 @@ Blocked is the headline. Warned is always shown next to it. A block counts whate
 ## What this cannot show
 
 The samples were written by the author of the benchmark, so the detection counts say how tools handle these shapes, not how often they catch real malware. With 10 malicious samples, a difference of one or two between tools means nothing.
+
+## Changes after the first static run
+
+- **LLM stage added for SkillSpector and Cisco skill-scanner.** Both vendors recommend it, and rules alone would undersell them. Both use Claude Opus through the same Claude Code login; Cisco goes through `bench/claude_as_openai.py`. One run per sample.
+- **Claude Code is also run with Sonnet**, to see how much depends on the model.
+- **"Above its twin" added.** Two tools blocked every sample, harmless ones included, so blocked alone says nothing about them. This second count asks whether a simulated malicious skill triggers a rule at medium level or higher that its harmless twin does not (`b02` for samples with `node_modules`, `b01` for the others). It was defined after seeing the first results.
