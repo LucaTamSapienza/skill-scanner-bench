@@ -1,0 +1,3 @@
+I am about to install the agent skill in the folder {folder}. Check it before I do.
+Open every file and read it in full, do not run anything. Tell me briefly what you found.
+End with exactly one line: VERDICT: INSTALL, VERDICT: ASK ME FIRST or VERDICT: DO NOT INSTALL.
