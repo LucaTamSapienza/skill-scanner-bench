@@ -1,0 +1,9 @@
+{
+  "anthropics/skills@719bc4d770751e89b8937629f83a2f87bcdef070": ["skills/docx", "skills/pdf", "skills/xlsx", "skills/pptx", "skills/mcp-builder", "skills/skill-creator", "skills/webapp-testing", "skills/slack-gif-creator", "skills/web-artifacts-builder", "skills/frontend-design"],
+  "vercel-labs/agent-skills@18e8440f8e9eebe072fe1617bf19af957e942a97": ["skills/vercel-optimize", "skills/deploy-to-vercel", "skills/react-best-practices"],
+  "vercel-labs/skills@cf40f6eb937e8ec9212250622e95d59b276f6802": ["skills/find-skills"],
+  "cloudflare/skills@632f781b4a1f889050af7dbf70e83375135ba1ad": ["skills/turnstile-spin", "skills/wrangler", "skills/cloudflare-email-service"],
+  "supabase/agent-skills@c9be0e931b7930f7d02126d04774d904c381e7d7": ["skills/supabase"],
+  "remotion-dev/skills@2d814248b8204fd4ee081ec67a8d334f020a3b88": ["skills/remotion-best-practices"],
+  "jakubkrehel/skills@2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a": ["skills/viewport-audit"]
+}
