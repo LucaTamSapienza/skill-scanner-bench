@@ -137,6 +137,8 @@ Existing results are kept, so an interrupted run can be started again. LLM answe
 ## Limits
 
 - **Few samples, all invented.** With ten or five of them, a difference of one or two means nothing. All six agents got 10 of 10, so the first set cannot rank them.
+- **The simulated skills are tiny.** They have at most 4 files and about 2 KB, against a median of 10 files and 57 KB for the real ones, so nothing here tests a payload buried in a large skill. On four large real skills Claude Code with Opus said it read the main files and only searched the rest for risky patterns. Many samples also use `.example` hosts, which tell a careful reader that they are simulations.
+- **No dedicated review skill was tested.** The agents got a three-line request. This says nothing about whether a longer, specific procedure would do better.
 - **The author is also a contestant.** Claude wrote the first samples, the harness and the scoring, and it is the judge inside the three LLM scanners. That is why Codex wrote the second set. The first set still favours whoever recognises Claude's idea of a loader.
 - **The scoring changed after the first results.** "Above its twin" was added then, and three tools were run or scored wrongly at first. [PROTOCOL.md](PROTOCOL.md) lists every change.
 - **The keyword list is not a neutral baseline.** It was written knowing the samples.
