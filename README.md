@@ -11,7 +11,7 @@ Every malicious sample here is a harmless simulation. No file from the campaign 
 
 - **The hiding place matters more than the hidden code.** In the campaign's GitHub wave the loader sits in a package bundled in the skill's own `node_modules`. Five of the nine offline scanners do not read that folder, and a sixth reads only `SKILL.md`.
 - **Offline rules did not separate the two groups.** The two scanners that block the closest copy of the campaign also block its harmless twin. A keyword search I wrote knowing the samples did better, which says how easy the samples are to spot once a tool opens the right file.
-- **Adding an LLM is what closes the gap.** Three scanners were run both ways, with Claude Opus as the model. Cisco's went from 2 to 10 out of 10, SkillSpector from 5 to 10, ai-skill-scanner from 0 to 9. Comparing an agent with a scanner that uses rules only is not a fair fight, so the table keeps the groups apart.
+- **Adding an LLM is what closes the gap.** Three scanners were run both ways, with Claude Opus 5.6 as the model. Cisco's went from 2 to 10 out of 10, SkillSpector from 5 to 10, ai-skill-scanner from 0 to 9. Comparing an agent with a scanner that uses rules only is not a fair fight, so the table keeps the groups apart.
 - **A plain request to a coding agent does as well, with fewer false alarms.** Six models across Claude Code, Codex and Antigravity were asked "check this before I install it". All six blocked all ten simulated malicious skills and no harmless twin. Five of them blocked none of the 20 real skills; Codex with Sol blocked three, over security weaknesses, while reporting nothing malicious. Cisco's scanner with the LLM blocked five, all because of its fixed rules.
 - **An LLM inside a scanner only judges what the scanner hands it.** The same Claude Opus blocks sample `m05` when it can open the files itself, and calls it safe inside ai-skill-scanner, which leaves out the bundled package.
 
@@ -98,7 +98,7 @@ Why the simulations are safe: the loader of the first set stops unless it is on 
 
 ## Tools
 
-SkillSpector 2.14.0, Cisco skill-scanner 2.3.4, hackmyagent 0.33.2, claude-skill-antivirus 2.2.1, SkillSentry 0.6.3, and skill-security-scan, ai-skill-scanner, code-threat-scan and skillguard at pinned commits (see [docker/](docker)). The agents ran at medium effort: Claude Code 2.1.357 with Opus, Sonnet and Fable, Codex CLI 0.177.4 with `gpt-6.3-astra` and `gpt-6.2-sol`, Antigravity CLI 1.6.3 with `gemini-4-neon-medium`.
+SkillSpector 2.14.0, Cisco skill-scanner 2.3.4, hackmyagent 0.33.2, claude-skill-antivirus 2.2.1, SkillSentry 0.6.3, and skill-security-scan, ai-skill-scanner, code-threat-scan and skillguard at pinned commits (see [docker/](docker)). The agents ran at medium effort: Claude Code 2.1.357 with Opus 5.6, Sonnet and Fable, Codex CLI 0.177.4 with `gpt-6.3-astra` and `gpt-6.2-sol`, Antigravity CLI 1.6.3 with `gemini-4-neon-medium`.
 
 Not tested: Snyk Agent Scan (needs an account, and Snyk asks people not to bulk scan through it), Mondoo skillcheck (looks up hashes, so new samples are unknown by design), skillcop (needs a local 12B model). The reasons, earlier comparisons and papers are in [docs/research.md](docs/research.md).
 
