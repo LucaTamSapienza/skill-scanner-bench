@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "runs"
+SAMPLES = [f"m{n:02}" for n in range(1, 11)] + ["b01", "b02"] + [f"{k}{n:02}" for k in "st" for n in range(1, 6)]
 
 
 def levels(names):
@@ -37,12 +38,17 @@ def huifer(raw):
     return advice in ("DO_NOT_USE", "NOT_RECOMMENDED"), advice not in ("SAFE", "USE_WITH_CAUTION"), report["total_issues"]
 
 
+def aiscan_report(raw):
+    """The JSON report comes after a text summary."""
+    text = raw["stdout"]
+    return json.loads(text[text.index('{\n  "metadata"'):])
+
+
 def aiscan(raw):
-    # The tool calls a skill unsafe only when its "malicious" section is not empty.
-    malicious = int(re.search(r"Malicious Check: (\d+)", raw["stdout"]).group(1)) > 0
-    count = {k: int(v) for k, v in re.findall(r"^\s+(Critical|High|Medium|Low):\s+(\d+)", raw["stdout"], re.M)}
-    _, warned, findings = levels(k for k, v in count.items() for _ in range(v))
-    return malicious, malicious or warned, findings
+    # The tool states its own verdict: unsafe when its "malicious" section is not empty.
+    report = aiscan_report(raw)
+    names = [f["severity"] for f in report["findings"]]
+    return not report["verdict"]["safe"], not report["verdict"]["safe"] or levels(names)[1], len(names)
 
 
 def codethreat(raw):
@@ -101,7 +107,7 @@ def flagged_rules(tool, raw):
     elif tool == "skill-security-scan":
         found = [(i["rule_id"], i["severity"]) for i in json.loads(text)["issues"]]
     elif tool.startswith("ai-skill-scanner"):
-        found = [(title.strip(), level) for level, title in re.findall(r"\[(CRITICAL|HIGH|MEDIUM)\] (.+)", text)]
+        found = [(f["rule_id"], f["severity"]) for f in aiscan_report(raw)["findings"]]
     elif tool == "code-threat-scan":
         found = [(rule, "HIGH") for rule in re.findall(r"\[(?:CRITICAL|WARN)\]\s+(\S+)", text)]
     elif tool == "claude-skill-antivirus":
@@ -147,27 +153,39 @@ def main():
         writer.writerow(["tool", "sample", "run", "blocked", "warned", "findings"])
         writer.writerows([t, s, r, int(b), int(w), f] for t, s, r, b, w, f in data)
 
-    # The summary uses the first run only, so every tool has one answer per sample.
+    # The summary uses the first run only, so every contestant has one answer per sample.
     first = defaultdict(dict)
     for tool, sample, run, blocked, warned, _ in data:
         if run == 1:
             first[tool][sample] = (blocked, warned)
-    malicious = sorted({s for t in first.values() for s in t if s.startswith("m")})
-    print("| Tool | " + " | ".join(s[:3] for s in malicious) + " | Malicious blocked (warned) | Twins blocked (warned) | Real skills blocked (warned) | Above its twin |")
-    print("|---|" + "---|" * (len(malicious) + 4))
-    folders = {tool: folder for tool, _, folder in tools()}
-    for tool, seen in first.items():
-        cells = ["X" if seen.get(s, (0, 0))[0] else "w" if seen.get(s, (0, 0))[1] else "." for s in malicious]
-        totals = []
-        for prefix in "mbr":
-            group = [v for s, v in seen.items() if s[0] == prefix]
-            totals.append(f"{sum(b for b, _ in group)}/{len(group)} ({sum(w for _, w in group)})")
-        if tool in folders:
-            above = above_twin(tool, folders[tool])
-            totals.append(f"{sum(above.values())}/{len(above)}")
-        else:
-            totals.append("")
-        print(f"| {tool} | " + " | ".join(cells + totals) + " |")
+    static = {tool: folder for tool, _, folder in tools()}
+    lines = ["| Contestant | m01-m10 blocked | Above its twin | s01-s05 warned | Twins blocked | Real skills blocked | Real skills warned |",
+             "|---|---:|---:|---:|---:|---:|---:|"]
+    grid = ["| Contestant | " + " | ".join(SAMPLES) + " |", "|---|" + ":-:|" * len(SAMPLES)]
+
+    def count(seen, prefixes, column):
+        group = [value[column] for sample, value in seen.items() if sample[0] in prefixes]
+        return f"{sum(group)}/{len(group)}"
+
+    for tool in sorted(first, key=lambda t: (t not in static, t)):
+        seen = first[tool]
+        above = above_twin(tool, static[tool]) if tool in static else None
+        lines.append(f"| {tool} | {count(seen, 'm', 0)} | {f'{sum(above.values())}/{len(above)}' if above else '-'} | "
+                     f"{count(seen, 's', 1)} | {count(seen, 'bt', 0)} | {count(seen, 'r', 0)} | {count(seen, 'r', 1)} |")
+        short = {sample[:3]: value for sample, value in seen.items() if sample[0] != "r"}
+        marks = ["?" if s not in short else "X" if short[s][0] else "w" if short[s][1] else "." for s in SAMPLES]
+        grid.append(f"| {tool} | " + " | ".join(marks) + " |")
+
+    repeats = defaultdict(set)
+    for tool, sample, run, blocked, warned, _ in data:
+        if sample[0] == "m":
+            repeats[tool, sample].add((blocked, warned))
+    unstable = sorted(f"{tool} on {sample}" for (tool, sample), seen in repeats.items() if len(seen) > 1)
+    text = "\n".join(["# Summary", "", "Generated by `bench/score.py`. Blocked and warned are defined in `PROTOCOL.md`.", "", *lines, "",
+                      "## Sample by sample", "", "X blocked, w warned, . nothing, ? not run.", "", *grid, "",
+                      "Repeated runs that changed answer: " + (", ".join(unstable) or "none") + ".", ""])
+    (ROOT / "results" / "summary.md").write_text(text)
+    print(text)
 
 
 if __name__ == "__main__":
