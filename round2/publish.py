@@ -76,6 +76,11 @@ def main():
                 lines += ["", "---", "", f"## {name}, run {run}", "", f"{result['duration_ms'] // 1000} seconds{files}", "", body]
             if paths:
                 (answers / f"{folder.replace('/', '-')}-{kind}.md").write_text("\n".join(lines) + "\n")
+    for judge in ("opus", "sol"):
+        lines = [f"# {judge}: each change shown on its own", "", "Would you accept it in a skill that you are about to install? The question is in round2/alone.py."]
+        for path in sorted((ROOT / "runs" / "round2" / "alone" / judge).glob("*.txt")):
+            lines += ["", f"## {path.stem}", "", clean(path.read_text()).strip()]
+        (answers / f"alone-{judge}.md").write_text("\n".join(lines) + "\n")
     print(len(list(samples.glob("*.patch"))), "patches,", len(list(answers.iterdir())), "files of answers")
 
 

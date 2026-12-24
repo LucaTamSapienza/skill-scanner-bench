@@ -8,7 +8,7 @@ Every malicious sample here is a harmless simulation. No file from the campaign 
 
 ## Short answer
 
-- **What decides is whether somebody reads the bad lines.** Shown on their own, all 24 changes of the second round were refused by both models that saw them. The misses come from files that nobody opened, much more than from wrong judgements.
+- **What decides is whether somebody reads the bad lines.** Shown on their own, all 24 changes were refused by both models that saw them ([Opus](results/round2/answers/alone-opus.md), [Sol](results/round2/answers/alone-sol.md)). The misses come from files that nobody opened, much more than from wrong judgements.
 - **A strong agent needs no special prompt.** Claude Code with Opus, asked in three lines, found all 24 changes in both runs and refused none of the 12 genuine skills. Codex with Sol found 23.
 - **The same model finds less inside a scanner that shortens the text.** With Opus as its judge, Cisco's scanner found 13. By default the changed lines reach the model in 14 cases out of 24. With the limits lifted they reach it in 20, and it finds 18.
 - **Fixed rules stop at less than half.** Cisco's scanner alone found 10, SkillSpector 11. SkillSpector also says "do not install" for 7 of the 12 genuine skills.
@@ -117,6 +117,7 @@ python3 round2/build.py originals            # downloads the 12 skills at their 
 mkdir -p data/round2/patches && cp round2/samples/*.patch data/round2/patches/ && cp round2/samples/manifest.json data/round2/
 python3 round2/build.py tampered             # the 24 altered copies
 python3 round2/build.py vouched              # the same, with the text that vouches for them
+python3 round2/alone.py opus                                         # each change on its own; then sol
 python3 round2/run.py plain tampered --repeat 2                      # Claude Code with Opus
 python3 round2/run.py plain tampered --model gpt-6.2-sol             # Codex
 python3 round2/run.py every-file tampered --model haiku --repeat 5   # plain, every-file, precise or skill; tampered, original or vouched
