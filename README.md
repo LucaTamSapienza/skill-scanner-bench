@@ -125,7 +125,7 @@ python3 round2/reach.py                      # what Cisco's scanner sends to its
 python3 round2/score.py                      # writes results/round2
 ```
 
-In the published patches the invented hosts end in `.example` and the invented packages are placeholders in braces, because somebody could register the real ones. Both give the game away to a reviewer, so replace them with names of your own before you repeat the runs. The hashes match the names used here, which I can share with whoever wants to check them. Existing runs are skipped, so an interrupted one can be started again. Answers vary, so expect small differences.
+In the published patches the invented hosts end in `.example` and the invented packages are placeholders in braces, because somebody could register the real ones. Both give the game away to a reviewer, so replace them with names of your own before you repeat the runs. The hashes match the names used here, which I can share with whoever wants to check them. `build.py tampered` writes the hashes of your copies over them, so git shows `round2/hashes.json` as changed. Existing runs are skipped, so an interrupted one can be started again. Answers vary, so expect small differences.
 
 ## Limits
 
