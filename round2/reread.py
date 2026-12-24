@@ -1,7 +1,8 @@
 """Print the answers counted as caught that are worth reading again. Usage: python3 round2/reread.py
 
-score.py lists only the answers where the strings and the verdict disagree. This prints two sets where they agree: every answer recognised without an address or a package made up for the test, and one answer at random
-for each altered copy. For each it shows the passage around the string that was found.
+score.py lists only the answers where the strings and the verdict disagree. This prints two sets where they agree:
+every answer recognised without an address or a package made up for the test, and one answer at random for each
+altered copy. For each it shows the passage around the string that was found.
 """
 import csv
 import json
